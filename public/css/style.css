@@ -1,0 +1,1136 @@
+/* ============================================================
+RESET & BASE
+============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Satisfy&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #121212 0%, #1a1a1a 100%);
+    color: #e0e0e0;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    align-items: center;
+}
+.container h1{
+    font-family: Dancing Script;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    margin-bottom: 16px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+h1 {
+    font-size: 28px;
+    text-align: center;
+    margin-bottom: 0px;
+    color: #ef6c00;
+    padding-bottom: 0px;
+}
+
+h2 {
+    font-size: 24px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 8px;
+}
+
+h3 {
+    font-size: 20px;
+}
+
+h4 {
+    font-size: 18px;
+    font-family: Bitter;
+}
+
+p {
+    margin-bottom: 10px;
+    color: #b0b0b0;
+}
+
+/* ============================================================
+BUTTONS
+============================================================ */
+button {
+    min-width: 124px;
+    padding: 12px;
+    margin: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #ef6c00 0%, #ff9800 100%);
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(239, 108, 0, 0.2);
+}
+
+button:hover {
+    background: linear-gradient(135deg, #e65100 0%, #f57c00 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(239, 108, 0, 0.3);
+}
+
+button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(239, 108, 0, 0.2);
+}
+
+button:disabled {
+    background: #555;
+    color: #888;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #424242 0%, #616161 100%);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(135deg, #373737 0%, #4f4f4f 100%);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* ============================================================
+FORMS & INPUTS
+============================================================ */
+input[type="text"],
+input[type="number"],
+input[type="password"] {
+    padding: 12px 16px;
+    border: 1px solid #444;
+    border-radius: 8px;
+    font-size: 16px;
+    width: 100%;
+    max-width: 300px;
+    background: #2a2a2a;
+    color: #e0e0e0;
+    transition: all 0.3s ease;
+}
+
+input:focus {
+    outline: none;
+    border-color: #ef6c00;
+    box-shadow: 0 0 0 3px rgba(239, 108, 0, 0.2);
+}
+
+input::placeholder {
+    color: #777;
+}
+
+/* ============================================================
+HOME SCREEN
+============================================================ */
+.home {
+    text-align: center;
+    margin: auto auto;
+    max-width: 600px;
+    background: #1e1e1e;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.welcome {
+    font-size: 18px;
+    margin-bottom: 30px;
+    color: #ef6c00;
+    font-weight: 600;
+}
+
+#joinForm {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+/* ============================================================
+ROOM LOBBY
+============================================================ */
+.room {
+    background: #1e1e1e;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    min-width: 90%
+}
+
+.room-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.room-code {
+    background: #2a2a2a;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #ef6c00;
+}
+
+.player-list {
+    margin-top: 20px;
+}
+
+.player-list ul {
+    list-style: none;
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+}
+
+.player-list li {
+    padding: 12px 16px;
+    background: #2a2a2a;
+    border-radius: 8px;
+    border-left: 4px solid #ef6c00;
+    transition: transform 0.2s ease;
+}
+
+.player-list li:hover {
+    transform: translateX(5px);
+}
+
+#detailSummaryText,#lotSummaryText{
+    font-size: 14px;
+}
+
+/* ============================================================
+AUCTION LAYOUT
+============================================================ */
+
+.auction-table {
+    margin: auto;
+}
+
+.auction-layout {
+    display: flex;
+    margin-top: 20px;
+    border-radius: 16px;
+    background: #1e1e1e;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    position: relative;
+
+}
+
+/* LEFT: LOT PANEL */
+.lot-panel {
+    flex: 0 0 35%;
+    padding: 8px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    border-right: 1px solid #333;
+}
+
+.lotName {
+    margin: 0px;
+    padding: 0px;
+    font-size: 24px;
+    text-align: center;
+    color: #ef6c00;
+}
+
+.lotName-2 {
+    display: none;
+    height: 12%;
+}
+
+
+.lot-panel p {
+    margin-bottom: 8px;
+    font-size: 16px;
+    color: #b0b0b0;
+    text-align: center;
+}
+
+.lot-top {
+    height: 10%;
+}
+
+.lot-image-container {
+    width: 85%;
+    height: 76%;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+.lot-panel img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 210/260;
+    object-fit: cover;
+    display: block;
+}
+
+.lot-details {
+    margin-top: 16px;
+    margin-bottom: 8px;
+    text-align: center;
+    width: 100%;
+    height: 16%;
+    background: #252525;
+    padding: 8px 12px;
+    border-radius: 12px;
+}
+
+.lot-details p {
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 8px;
+    text-align: left;
+}
+
+#currentBid {
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 8px;
+    text-align: left;
+}
+
+#lotBasePrice {
+    color: #ffffff4f;
+    font-size: 12px;
+}
+
+.timer {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 15px 0;
+    color: #ef6c00;
+    text-align: center;
+}
+
+.timer.warning {
+    color: #ff5252;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+/* RIGHT: PLAYERS + CONTROLS */
+.players-panel {
+    flex: 0 0 65%;
+    display: flex;
+    flex-direction: column;
+    padding: 8px 16px;
+    justify-content: space-between;
+    position: relative;
+
+}
+
+#setting-icon {
+    position: absolute;
+    top: 16px;
+    right: 22px;
+    cursor: pointer;
+}
+
+#setting-options {
+    position: absolute;
+    z-index: 5;
+    top: 40px;
+    right: 18px;
+}
+
+.hidden {
+    display: none;
+}
+
+.options-menu {
+    overflow-y: auto;
+    white-space: nowrap;
+    background: linear-gradient(135deg, #121212 0%, #1a1a1a 100%);
+    border-radius: 8px;
+}
+
+.options-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.options-list-items {
+    position: relative;
+    margin-top: 0;
+    padding: 12px 16px;
+    cursor: pointer;
+}
+
+.options-list-items:hover {
+    background-color: #2f2b2b;
+}
+
+
+
+/* Players grid */
+.players-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 8px;
+    min-height: 60%;
+    overflow-y: auto;
+}
+
+.player-card {
+    max-height: 120px;
+    border-radius: 12px;
+    padding: 0px 12px;
+    background: #252525;
+    text-align: center;
+    border: 1px solid #333;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+}
+
+
+.player-card.highlight {
+    border: 2px solid #ef6c00;
+    box-shadow: 0 0 15px rgba(239, 108, 0, 0.4);
+}
+
+.player-card strong {
+    display: block;
+    font-size: 18px;
+    color: #ffffff;
+}
+
+.player-card p {
+    font-size: 14px;
+    margin-bottom: 4px;
+    color: #b0b0b0;
+}
+
+.bid-controls {
+
+    display: flex;
+    width: 100%;
+    height: 16%;
+    margin-top: 16px;
+    margin-bottom: 8px;
+    align-items: center;
+    background: #252525;
+    border-radius: 12px;
+    justify-content: space-between;
+    padding: 0px 12px;
+
+}
+
+.bid-controls input {
+    max-width: 750px;
+    width: 72%;
+    padding: 12px 16px;
+    border: 1px solid #444;
+    border-radius: 8px;
+    background: #1e1e1e;
+    color: #e0e0e0;
+}
+
+.bid-controls button {
+    margin: 0;
+    padding: 4px 10px;
+    width: 25%;
+    font-size: 14px;
+    min-width: 0px;
+}
+
+.bid-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+}
+
+#bidTimerDisplay {
+    font-size: 20px;
+    font-weight: 700;
+    color: #ef6c00;
+}
+
+#bidTimer {
+    display: flex;
+    align-items: center;
+}
+
+.info-btn {
+    margin-left: 5px;
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-size: 14px;
+    padding: 0;
+}
+
+.popup-list {
+    display: none;
+    position: absolute;
+    top: 22px;
+    left: 0;
+    background: #222;
+    color: #fff;
+    padding: 8px 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    font-size: 13px;
+    min-width: 180px;
+    z-index: 100;
+}
+
+.popup-item {
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.popup-item strong {
+    max-width: fit-content;
+    font-size: 14px;
+}
+
+.popup-item:last-child {
+    margin-bottom: 0;
+}
+
+#public-rooms {
+margin-top: 20px;
+display: flex;
+flex-direction: column;
+gap: 12px;
+}
+
+.room-card {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 12px 14px;
+border-radius: 10px;
+color: white;
+border: 1px solid white;
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.room-card:hover {
+transform: translateY(-2px);
+box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+}
+
+.room-info {
+display: flex;
+flex-direction: column;
+gap: 3px;
+font-size: 13px;
+}
+
+.room-info span {
+opacity: 0.9;
+}
+
+.join-room-btn {
+color: white;
+border: none;
+border-radius: 6px;
+min-width: 80px;
+font-weight: 600;
+cursor: pointer;
+transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.join-room-btn:hover {
+transform: scale(1.05);
+}
+
+.join-room-btn:active {
+transform: scale(0.98);
+}
+
+
+
+
+
+/* ============================================================
+END SCREEN
+============================================================ */
+.end {
+    margin-top: 30px;
+    text-align: center;
+    background: #1e1e1e;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.end ul {
+    list-style: none;
+    margin-top: 20px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.end li {
+    padding: 20px;
+    background: #252525;
+    border-radius: 12px;
+    text-align: left;
+    border-left: 4px solid #ef6c00;
+    transition: transform 0.2s ease;
+}
+
+.end li:hover {
+    transform: translateX(5px);
+}
+
+.ranking-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.player-rank-item {
+    background: #252525;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.player-rank-item:hover {
+    transform: translateY(-5px);
+}
+
+.rank-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: #2a2a2a;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.rank-number {
+    font-size: 24px;
+    font-weight: 700;
+    color: #ef6c00;
+    min-width: 50px;
+}
+
+.player-name {
+    font-size: 20px;
+    font-weight: 600;
+    color: #ffffff;
+    flex: 1;
+}
+
+.player-stats {
+    color: #b0b0b0;
+    margin-right: 15px;
+}
+
+.purchase-details-content {
+    padding: 20px;
+    background: #1e1e1e;
+    border-top: 1px solid #333;
+}
+
+.purchase-item {
+    padding: 10px 0;
+    border-bottom: 1px solid #333;
+}
+
+.purchase-item:last-child {
+    border-bottom: none;
+}
+
+/* ============================================================
+Actress List
+============================================================ */
+
+#actress-list-modal {
+    width: 60%;
+    height: 100%;
+    position: absolute;
+    background: #1e1e1e;
+    top: 50%;
+    left: 30%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    border-radius: 12px;
+}
+
+#actress-list-modal h3 {
+    font-size: 18px;
+    margin-bottom: 0px;
+    height: 30px;
+    text-align: center;
+    text-decoration: underline;
+}
+
+
+.actress-list {
+    display: grid;
+    width: 100%;
+    height: calc(100% - 30px);
+    overflow-y: auto;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 18px 12px;
+
+
+}
+
+.actress-card {
+    background: #1a1a1a;
+    color: white;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
+    height: fit-content;
+
+}
+
+.actress-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.actress-image {
+    width: 75%;
+    height: auto;
+    aspect-ratio: 210/260;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.actress-info {
+    padding: 6px;
+}
+
+.actress-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin: 4px 0;
+    max-height: 23px;
+    overflow-y: auto;
+}
+
+.actress-price {
+    font-size: 0.8rem;
+    color: #ccc;
+}
+
+.material-icon {
+    font-size: 22px;
+    font-weight: 110;
+    font-family: "Material Icons";
+    color: white;
+}
+
+#actress-list-close {
+    position: absolute;
+    top: 0px;
+    right: 8px;
+}
+
+/* Full Screen Image View */
+
+.image-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    /* Darker overlay */
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    touch-action: none;
+    overscroll-behavior: contain;
+}
+
+.image-overlay img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 10px;
+}
+
+
+/* Toast Container */
+#toast-container {
+    position: fixed;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Toast Style */
+.toast {
+    background: #ffcc00;
+    color: #222;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    animation: slideIn 0.4s ease, fadeOut 0.5s ease 2.5s forwards;
+    min-width: 220px;
+    text-align: center;
+}
+
+/* Animations */
+@keyframes slideIn {
+    from {
+        transform: translateY(40px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+}
+
+
+.room-details {
+    border-radius: 10px;
+    margin-top: 20px;
+    color: white;
+
+
+}
+
+.room-details h4 {
+    margin-bottom: 0px;
+}
+
+.room-rule {
+    font-size: 15px;
+    margin-bottom: 4px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.lot-summary,
+.detail-summary {
+    margin-top: 10px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+}
+
+.summary-line div {
+display: flex
+;
+align-items: center;
+width: 92%;
+justify-content: space-between;
+}
+
+.summary-line div strong {
+    min-width: 112px
+}
+
+.summary-line .arrow {
+    transition: transform 0.3s ease;
+}
+
+.lot-summary.expanded .arrow,
+.detail-summary.expanded .arrow {
+    transform: rotate(180deg);
+}
+
+#lotSummaryList,
+#detailSummaryList {
+    list-style: none;
+    margin-top: 6px;
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, opacity 0.3s ease;
+    opacity: 0;
+}
+
+.lot-summary.expanded #lotSummaryList,
+.detail-summary.expanded #detailSummaryList {
+    max-height: 240px;
+    opacity: 1;
+    overflow-y: auto;
+}
+
+#lotSummaryList li,
+#detailSummaryList li {
+    padding: 3px 0;
+    border-bottom: 1px dashed #ddd;
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Edit Form */
+/* Modal CSS */
+.modal {
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: #1e1e1e;
+    margin: auto;
+    padding: 20px;
+    width: 80%;
+    max-width: 340px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+input[type="number"],
+select {
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+button[type="submit"] {
+    margin-top: 20px;
+    padding: 10px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button[type="submit"]:hover {
+    background-color: #45a049;
+}
+
+
+/* Login Form */
+#loginModal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.7);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    z-index:9999;
+}
+
+#loginModal.hidden{
+    display:none;
+}
+
+.login-box{
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    width:350px;
+}
+
+#loginModal div{
+    display: flex;
+    flex-direction: column;
+}
+
+
+
+
+/* ============================================================
+RESPONSIVE
+============================================================ */
+
+@media (max-width: 500px) and (orientation: landscape) {
+    .welcome h1 {
+        display: none;
+    }
+
+}
+
+@media (max-width: 1000px) {
+    .container {
+        padding: 8px;
+    }
+   
+
+
+
+    .auction-layout {
+        margin-top: 0px;
+        max-height: 95vh;
+    }
+
+    .lot-top {
+        display: none;
+    }
+
+    .lot-details,
+    .bid-controls {
+        margin-top: 12px;
+        margin-bottom: 0px;
+        height: 22%
+    }
+
+    .bid-controls input {
+        width: 66%;
+    }
+
+    .lot-image-container {
+        height: 74%;
+    }
+
+    .lotName-2 {
+        display: block;
+    }
+
+
+    .player-card {
+        max-height: 80px;
+        padding: 2px 0px;
+    }
+
+    .player-card strong {
+        font-size: 12px;
+        margin: 0px;
+    }
+
+    .player-card p {
+        font-size: 10px;
+        margin: 0;
+    }
+
+    .room {
+        padding: 28px 16px;
+    }
+
+
+
+}
+
+@media (max-width:500px){
+    .room-header{
+        flex-direction: column;
+    }
+    .login-box{
+        padding: 12px;
+        width: 100%;
+    }
+}
+
+

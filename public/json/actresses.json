@@ -1,0 +1,696 @@
+[
+    {
+      "name": "Alia Bhatt",
+      "image": "https://pbs.twimg.com/media/GypwF3kb0AABUaI.jpg",
+      "star": 5,
+      "specialty": ["Romance", "Drama", "Comedy", "Bold", "Dancer"],
+      "action": ["Passionate Kissing", "Sensual Teasing", "Lingerie Tease", "French Kiss", "Erotic Posing"]
+    },
+    {
+      "name": "Deepika Padukone",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEi_hHmuKShZkB4Tb_gp7svcqs-y52PMogQiazdFFVvrfAFbsaQIo5JqwiyUZDjJp5y8AdthBDlcAfqQjKoB2np9STlN4m-88po9_f1elboQuNFMUj1CNQMY24679oqUW3c5wSUSLMsQE7lcJN7VefN5oztLfkEM2Ix3NCIBhU3odWpHEF4DPOipNoER=s16000",
+      "star": 5,
+      "specialty": ["Romance", "Action", "Drama", "Bold", "Seductress", "Dancer"],
+      "action": ["Lapdance", "Striptease", "Groping", "Blowjob", "Vaginal Sex"]
+    },
+    {
+      "name": "Kiara Advani",
+      "image": "https://pbs.twimg.com/media/GrXtT21bAAAlvjG.jpg",
+      "star": 5,
+      "specialty": ["Romance", "Bold", "Comedy", "Dancer", "Seductress"],
+      "action": ["Sensual Teasing", "Lingerie Tease", "Nipple Licking", "69 Position", "Bondage"]
+    },
+    {
+      "name": "Kriti Sanon",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEjlZRlnN_N2krR0fld8QK6jesrM-o7kNUotRq5drypV4ur3fYfMBFrYDYQO8GBTNQ05wMBqs06jVymb8NkFK7_pkPQEzebHRIDQMDmZ-8fJ0KycKPiweGaJeeZpION2Ijf0VK_ct0HprpvVfcZDM2IhwCaNTPPpCht9gTDnDULsCXy8yaLixyXHmesv=s16000",
+      "star": 5,
+      "specialty": ["Romance", "Drama", "Comedy", "Action", "Mystery"],
+      "action": ["Passionate Kissing", "Body Massage", "French Kiss", "Boobs Job", "Spanking"]
+    },
+    {
+      "name": "Janhvi Kapoor",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEi9WvuOIHuCJ4YIvZKQOVNsjO3wQDy0d-xrWYvM8eIzsm35uZ9f_Im7eU6N9LfqY1ZimlWDyl3lcZ2Qk0APnizkTOEOZVmSGFRbuT3mlSRRu9C34b2cB1rL9s6bjSoCcKPAdcCkIxmrdX7NTujYRtMNn9QFEy7133JTaSpr7MJ22ofNuzNYu6FLpIWJ=s16000",
+      "star": 4,
+      "specialty": ["Romance", "Drama", "Bold", "Dancer", "Curvy"],
+      "action": ["Erotic Posing", "Groping", "Lingerie Tease", "Anal Play", "Rope Play"]
+    },
+    {
+      "name": "Sara Ali Khan",
+      "image": "https://pbs.twimg.com/media/EsbRADNWMAAN3Xn.jpg",
+      "star": 3,
+      "specialty": ["Romance", "Comedy", "Drama", "Dancer", "Fresh Face"],
+      "action": ["Passionate Kissing", "Sensual Teasing", "French Kiss", "Body Massage", "Erotic Posing"]
+    },
+    {
+      "name": "Ananya Panday",
+      "image": "https://pbs.twimg.com/media/GyomRvpXkAAaMLk.jpg",
+      "star": 4,
+      "specialty": ["Comedy", "Romance", "Drama", "Bold", "Fresh Face"],
+      "action": ["Lingerie Tease", "Striptease", "Groping", "69 Position", "Bondage"]
+    },
+    {
+      "name": "Disha Patani",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEhQjZDjLzm-j7Tj5hCR30wqO3VaMoHHAkHOdjd-hfu0PB6yeQRiin9hoBAlgbkDcW6kRFXwmsZnEJCTyn0BG-3Op101mloBsqD5LaHRragLFaotx4aNTTiD53wNRudxWrljLGzEiuYPIGWkzrSwH8Z_YMO1CzM5JirH9eMcXhvb0XiMKKlF-vMxXyW4=s16000",
+      "star": 5,
+      "specialty": ["Action", "Bold", "Dancer", "Seductress", "Romance", "Curvy"],
+      "action": ["Pole Dance", "Lapdance", "Nipple Licking", "Boobs Job", "Vaginal Sex"]
+    },
+    {
+      "name": "Shraddha Kapoor",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEjj4uXyfZNtLx5GShlPMs4AmIt3LzaBeAruZRQPOk0kaxXbwEebkvjvIpM_unnQempdeKTY3otXVJUOaHGonv_F32xS-zkubwimB4wjqVX1ypAtjyAQXfCOkMy6vgm0m02y1SYS_h7S2TCoNFvsq4lyDBr52NRzPCtO6bkXaeRrt39qJGcG8RduYJKj=s16000",
+      "star": 5,
+      "specialty": ["Romance", "Mystery", "Dancer", "Drama", "Comedy", "Action"],
+      "action": ["Sensual Teasing", "Passionate Kissing", "French Kiss", "Spanking", "Rope Play"]
+    },
+    {
+      "name": "Tara Sutaria",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEjChx9vxGGOlL8JVIStJXCdZ_CE8D_xnS80yclFeKXliHEc5ZqI-MSor86Lupm_0WMIELQt1lF-9eg2TNLhljRwbJP5aeKNiZsy_VsJecsRGY6nduB5sbJP9h4cEXiK9WnLweuN7sspHr-5HY3JQc4FoQ_pQU097BuSbuUxIPppTqlA73_3cdOLtggG=s16000",
+      "star": 4,
+      "specialty": ["Romance", "Drama", "Fresh Face", "Bold", "Seductress"],
+      "action": ["Erotic Posing", "Lingerie Tease", "Groping", "Blowjob", "69 Position"]
+    },
+    {
+      "name": "Pooja Hegde",
+      "image": "https://pbs.twimg.com/media/FG6HNWBVUAAWR6T.jpg",
+      "star": 4,
+      "specialty": ["Romance", "Comedy", "Action", "Dancer"],
+      "action": ["Striptease", "Body Massage", "Nipple Licking", "Vaginal Sex", "Bondage"]
+    },
+    {
+      "name": "Mrunal Thakur",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEhFOWL4Ro8nW2zipWi0W8wqQK29o6rXzdsBgL6vgr6lyiRWMkRdj-tWEZSlcGyvk0IMYS6Chk8bxA0WUiCigLY5Aq3UYPBiN9soFytQZZ1-lAW6jknIEdhtwHcb7egaEWjoD5hhms4mI9rrrAM1YjHNpsJS8HoKaUXXhaFgIz0A1XQWzZbMW_KNld1M=s16000",
+      "star": 4,
+      "specialty": ["Romance", "Drama", "Bold", "Mystery", "Curvy"],
+      "action": ["Passionate Kissing", "Sensual Teasing", "French Kiss", "Anal Play", "Spanking"]
+    },
+    {
+      "name": "Rashmika Mandanna",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEg22Bg5xVY5v-U4BrS33517SqUL4g03FmDlocCu-AuCzK5gG0K0P7I9wZIkv9lUjXlN4Xw0wP2HMgQZkaZ3yb4BrCm9dc1LoMA4c85rAwSbmy8ydHmhVH3mvss7ITqz4XZbP8p3FMP-IXxVLIIaANfN3kb_vSzzbitdHtzwqUi0T8cA-LoCKPuTUis0=s16000",
+      "star": 4,
+      "specialty": ["Romance", "Comedy", "Drama", "Dancer"],
+      "action": ["Lapdance", "Erotic Posing", "Lingerie Tease", "Boobs Job", "Rope Play"]
+    },
+    {
+      "name": "Triptii Dimri",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEgdpQdsvzRlewYsd-JpOGkhW1JB_-LCd05pfsd0k6-qORjPHuVYOjl1ap8Zgfn5haPIUp_lZdwX6yc7zDAFvDLihqGqLoGrkRMKOdKrzn5DsAR5uoubKo7N4Oyh5uFtscSIkJD6IkHQ2rfuiqWSDApbUJnnFoGG1lWslv50WZO-hELr5fPWVCJveSAj=s16000",
+      "star": 4,
+      "specialty": ["Bold", "Action", "Romance", "Seductress", "Mystery", "Drama"],
+      "action": ["Striptease", "Groping", "Blowjob", "Vaginal Sex", "Bondage"]
+    },
+    {
+      "name": "Sanya Malhotra",
+      "image": "https://pbs.twimg.com/media/EurA7hAUYAAmbP-.jpg",
+      "star": 3,
+      "specialty": ["Drama", "Comedy", "Bold", "Dancer"],
+      "action": ["Sensual Teasing", "Passionate Kissing", "Nipple Licking", "69 Position", "Spanking"]
+    },
+    {
+      "name": "Sharvari Wagh",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEhiK2LyH2fMQJoRBgRF_cB_Bkl1UPLkK1ce-IPQVof92_83iHQcNQ7xJ-yNzs5ZJwgcVN2GNsEcZpldFWTN26M8mcLhZCV6TuXNeOib9AAsLMUpoHrnvHNMa4H3t2niD9xOOcwXjIobXt4R7AGYxK847Tx8gDH9vx-FrR29aAnxrMLXt9FySY61C3W2=s16000",
+      "star": 2,
+      "specialty": ["Romance", "Drama", "Action", "Dancer", "Fresh Face"],
+      "action": ["Sensual Teasing", "Passionate Kissing", "Nipple Licking", "69 Position", "Spanking"]
+    },  
+    {
+      "name": "Bhumi Pednekar",
+      "image": "https://pbs.twimg.com/media/GJuxs8NasAAdHkw.jpg",
+      "star": 3,
+      "specialty": ["Drama", "Comedy", "Bold", "Romance", "Curvy"],
+      "action": ["Body Massage", "French Kiss", "Boobs Job", "Anal Play", "Rope Play"]
+    },
+    {
+      "name": "Nora Fatehi",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEirzLjtcgnL8OFq3m6-I_sjXyCEeFD36DgNsyrlcaBuwPRlgYZmDNEmAOG4y0uZkmdR1hmPfYq14fYHJVZJkptMmjWdMaT3d--hdhLV0Kklt178BQ1GIXZ42NfAJOR9iOvsXwecr1jfQ6MMzb4cnaEQhK-5LzHY5yRxONMjIkAz-ecis6VYEj_j7xFs=s16000",
+      "star": 5,
+      "specialty": ["Dancer", "Seductress", "Bold", "Curvy", "Action"],
+      "action": ["Pole Dance", "Lapdance", "Striptease", "Erotic Posing", "Sensual Teasing"]
+    },
+    {
+      "name": "Huma Qureshi",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEgWnmY_upzSb-mByP_r1jE4V3mQL2MwTm9f1xAYCUfgD5Z7zCqUDjF2KSr-e--iwG8gJZ94D5GAGArvgt21w-Zk7A1lDK1wobrpFPH_mNT1XzGLNaOD2zeRt4LGK5T1PONKhrX3EA98m52jFB24ZW-64UB61im08b5y2Wip5UH9ceyXI-VXvOLLD7iK=s16000",
+      "star": 3,
+      "specialty": ["Drama", "Bold", "Comedy", "Mystery", "Seductress"],
+      "action": ["Groping", "Blowjob", "Vaginal Sex", "Bondage", "Spanking"]
+    },
+    {
+      "name": "Sonam Bajwa",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEhJrGqd2xUcgGD8S95CnzdHRvqU8X_jOfJIN1T9NSfJjWOUqkGxpwn1wPDf6C1ozWcmGIdCpjX0x2vPXnLVpy6xbWxFT7S9TxIcxuS4j5z00IwNyGzBpDjEbTLsmwmWMNNkPkuKawFikH8dacig70R9ohs-vvSEYEY5uRIW17M3N5WQtN9Sdubud1vK=s16000",
+      "star": 3,
+      "specialty": ["Drama", "Bold", "Comedy", "Mystery", "Seductress"],
+      "action": ["Groping", "Blowjob", "Vaginal Sex", "Bondage", "Spanking"]
+    },
+    {
+      "name": "Radhika Seth",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEgw-8dT7CYwct1xErrWzh_Ahi4JZhngZQ0_e5Ho5Ix0Etr6jM63A24duVscg8rOcPu__kNP3H7Bmje0pTFZ-ixR8pmTvVpzLY1Dme2sHDHhvOisq1AY96RZ-U4ubtIV6b9wfR9Cz9Z_ubEsf_f9ZHkqExI7kNw3Z2-Z9ges9C_QNi_u1Ft87OeDLIYm=s16000",
+      "star": 2,
+      "specialty": ["Bold", "Fresh Face", "Seductress", "Curvy"],
+      "action": ["Erotic Posing", "Sensual Teasing", "Lingerie Tease", "Pole Dance", "Striptease"]
+    },
+    {
+      "name": "Tamannaah Bhatia",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEiTM4_YPpt34ef8OztagWJkL8iAXAk1_DCUDUbSB15XdK875ABxB_UkOvN3SapLRCXxDEgVbji2gPpGUQpTMjuL7Jbz6xpZyNN2BRJg027FCIKKwM_zOep90pGt1fiLavYRE_f12bWzmlIcz-Dve8vSXwTwr2awwXVp2KH4N-3-KojF9H5ZABPXBwHS=s16000",
+      "star": 5,
+      "specialty": ["Romance", "Dancer", "Bold", "Curvy", "Seductress"],
+      "action": ["Lapdance", "Passionate Kissing", "Nipple Licking", "Boobs Job", "69 Position"]
+    },
+    {
+      "name": "Shruti Haasan",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEgCkh6UoIoFJDmrff4pZnV8mohKu3pNGSyf7FIRZIqm8hvq-sqSjUdOXhar0CMatI9Emgdw05pCHDB4rvwM7nC6cliQvWH4pYQ_d4kQS_e0ric1CbrZreZMZObIondIplrdfzAU2OUX_GlHaEbJb94QP0rAevSKY9h3lC6Zv3CmTND5DzjKrIcO_zBr=s16000",
+      "star": 4,
+      "specialty": ["Action", "Mystery", "Drama", "Bold", "Seductress"],
+      "action": ["Striptease", "Groping", "French Kiss", "Anal Play", "Bondage"]
+    },
+    {
+      "name": "Neha Shetty",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEh_3Fc7n1NJkDju5818iIncIavEqZHe5lSIbSC7Ho_LbXQf0wTfmYQl0F9yohi5QE9GAbSACWahMiTFV4sppBcJm1PKEDLYmvZz5DyqzlqBTmpqBBuc7qKPujBqRBgp3BJe55RCfMYGCufzQZm4GMbiZyserrqx-fGplzqR-VJQxvhjq__2PtT6gD_m=s16000",
+      "star": 3,
+      "specialty": ["Romance", "Mystery","Drama","Bold","Seductress"],
+      "action":["Passionate Kissing", "French Kiss", "Body Massage", "Sensual Teasing", "Erotic Posing"]
+    },
+    {
+      "name": "Samantha Ruth Prabhu",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEjw0aSsbEj-yKpxAzhfRB0yp9Hu4KxZ_VRZw8WTe1fgHSyw7_t0RsDof-Lfb0nrUOHeOVn6XNVkTm_Pl2x58IF8c3YtvpYfuc_8ww7togfmFcyjtBxAnWhYWx3jLJQlW2Ggtr8NKY0nmBdTc_n_HV6VXdFDYts294hnP3X2pH57iUdZ6xhgxzADHGpc=s16000",
+      "star": 5,
+      "specialty": ["Action", "Romance", "Drama", "Bold", "Seductress"],
+      "action": ["Sensual Teasing", "Body Massage", "Blowjob", "Vaginal Sex", "Spanking"]
+    },
+    {
+      "name": "Kajal Aggarwal",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSslzfcfiphdClRoC9mlv7n3q7sdxyuVii9RA&s",
+      "star": 3,
+      "specialty": ["Romance", "Comedy", "Drama", "Curvy"],
+      "action": ["Passionate Kissing", "Erotic Posing", "Lingerie Tease", "French Kiss", "Rope Play"]
+    },
+    {
+      "name": "Kritika Kamra",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEhPC4vFZEEh7Y-7SRuTFehuUbxRr7X0XYGOd-5d_b4klVBXl6Uc1x10t4tYmKUqAUdDEl4uA3kMOzS_2kLoLiEf-q2ecgK3_lHCchfr5IWVNK7txDj8ncVynOhhQOhFk81JvCXI_iFVEnUz8UKisRUkwqVKv6dWP8ZQgH8DAViEqXPlIbOw_OYZ1A49=s16000",
+      "star": 2,
+      "specialty": ["Romance","Bold", "Seductress", "Curvy"],
+      "action": ["Erotic Posing", "Sensual Teasing", "Striptease"]
+    },
+    {
+      "name": "Nushrratt Bharucha",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEitdXOdIrFBuCrjieJNQ3WmfAdg2m-1LNG5o8lOPCmrLtftsOUOWACLhQJBMvFIMpjFzV_USMC5I1DEeXXmDiWOwYmjY9_8tpb-zCEQxQFonGay_0Tod9rtZFyN2FOcWQEWoH38cjUNqlOQe8djE_bNCaJUaSNcQMEkshbCJ_GlislGUgJrb98vtpX5=s16000",
+      "star": 3,
+      "specialty": ["Comedy", "Mystery", "Drama", "Bold"],
+      "action": ["Groping", "Nipple Licking", "69 Position", "Bondage", "Striptease"]
+    },
+    {
+      "name": "Rakul Preet Singh",
+      "image": "https://pbs.twimg.com/media/Fxn64BoWcAIDqvG.jpg",
+      "star": 3,
+      "specialty": ["Romance", "Comedy", "Action", "Dancer"],
+      "action": ["Lapdance", "Sensual Teasing", "Boobs Job", "Vaginal Sex", "Spanking"]
+    },
+    {
+      "name": "Urvashi Rautela",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEiX6SG3_nEG39_9HFNP7ZOqTLzySZOrBoGhKJ09v_3AcHn5vkbTqlFq3OPpoBmVsBvid_vBOG60G-epVjk3Tv58cOSd2i5UEHjbqvDBlhsrW2pq1JSCgIrHtPiyRnDHU_Ho_yHCUnY8XzEBq7vRNKy2w-Boxv3TlrEYojt7ZBq8khEmoVtPNI2MNacW=s16000",
+      "star": 3,
+      "specialty": ["Bold", "Seductress", "Dancer", "Curvy", "Romance"],
+      "action": ["Pole Dance", "Erotic Posing", "Lingerie Tease", "Blowjob", "Anal Play"]
+    },
+    {
+      "name": "Malavika Mohanan",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEiRDjQNuptTnk0cS4hOoCmROxAe6cFHk93E_Wv_TJ9GlPV6r9UD63c09YF1ek60cEdR_3zKHy3nBmjK6OhaTWQh6DB8NycsuLiifxNRsMzQxTkoLjsH1ByBiaKcSCqAe9ARzyLH_UQQlbig-HFhz95rpFiybRHZHzdftyT_pQnVLCHzYzl0_Eskzalh=s16000",
+      "star": 3,
+      "specialty": ["Drama", "Romance", "Mystery"],
+      "action": ["Striptease", "Passionate Kissing", "Groping", "French Kiss", "Bondage"]
+    },
+    {
+      "name": "Palak Tiwari",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEiojxSx0LWBAjE6Y6Tnj2YmB5b3dnr4ObkXGTEHH0cL2GtlrcYFye8mRGH2BJ47Rg8-MDw4ARIyU5nPffE-ciPlKRaOox1lRl969rQdAU1nO-mO2hlqXrm4kjVxdCwoNyZQp6dhzni2Kmk40YnQRfxnkAe6fU68VL8XZiLnfU8rhYQSAsauERBYmUOw=s16000",
+      "star": 2,
+      "specialty": ["Fresh Face", "Romance", "Comedy", "Bold", "Dancer"],
+      "action": ["Sensual Teasing", "Body Massage", "Nipple Licking", "69 Position", "Rope Play"]
+    },
+    {
+      "name": "Wamiqa Gabbi",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEiZmM4LVkgTXR0s7YYqHmr65gG46xqCTYVL3g4rVKIBXewIiSWdze-pYZU70fM0XUWO24Xq-0cjS_inoY-vc7fRUJ4RvSO1EZv_95QH_2OVTmhqcDC4N4Ul89rpRW_4Yot0Hg2kSc-JdRs-VWsqtp5ENirB8_ZD_k5kelGF0IpdQ2F_KVWoPuIX_GGv=s16000",
+      "star": 3,
+      "specialty": ["Drama", "Bold", "Mystery", "Romance", "Seductress"],
+      "action": ["Erotic Posing", "Lingerie Tease", "Blowjob", "Vaginal Sex", "Spanking"]
+    },
+    {
+      "name": "Tapsee Panu",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEgm-H4y7ZCzsXd0Ti1SJOjtERQSND3-_ortccE763jGOrwIp9PLOLFHxBsqvprwZvwLH8vIb1OPsiLoWyX2K8prwlAZTXv4Bd8uibcwMPRDFGv4CibcoHOxB6pmoXh4PFPPkfurYSueJ5BGQSBVyqCqTMe71dTok3-Gk-u4hHICa47IG3UPqitOJB7X=s16000",
+      "star": 3,
+      "specialty": ["Romance", "Bold", "Drama", "Comedy", "Seductress"],
+      "action": ["Sensual Teasing", "Lingerie Tease", "French Kiss", "69 Position", "Rope Play"]
+    },
+    {
+      "name": "Manushi Chhillar",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEgG_SCaNJ5JNhgUt0rSKYf8mNlSmlASy6EAajh1q7mRWgB-qTC6DVLbmeQgKISHDdkW2YoCBeIYsLjjdiIMGKeHmRpzeSfE9L1O2fwupyHKfygmjQWVkc9Vl8_VUMKBrjptXYwBG1Ijdnaqo5wyESOuousZtEmM2h9Jg3XEiGU3aTaKx6jSDdvWR7FN=s16000",
+      "star": 2,
+      "specialty": ["Fresh Face", "Action", "Romance", "Drama", "Bold"],
+      "action": ["Passionate Kissing", "French Kiss", "Groping", "Boobs Job", "Bondage"]
+    },
+    {
+      "name": "Avneet Kaur",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEiPTkJaGlW7vxguwTnrOBNgB6bt9EeZW2pe1ZBnwPtB8zXk2t3o5XE8Pav2cpg9ZC3OIFtTtokl-WnvApud5Bdzqdx1_Ue3h5sJlueXC1eLHUFM4GMYZja2VF1uLaAc4CnR9imrvvBDCN3uYMs_Ri3SSARah1OX_5A0mWxTxwQB_N216FojFDaX27I2=s16000",
+      "star": 4,
+      "specialty": ["Seductress", "Curvy", "Romance", "Comedy", "Bold"],
+      "action": ["Lapdance", "Sensual Teasing", "Striptease", "Nipple Licking", "69 Position"]
+    },
+    {
+      "name": "Megha Shukla",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEhJqagw8ZFlWBXe9VUtxxripQSXg2LzItR6htIqX8WIvPvrX51nDmzWhCzMGaziwOW_CVbhK8z7OZXMyvB8DAyX3C7XmdBmcvyZv6d2qeqTufNbLWjlHk7fe1jTOsFTHs9G_OfLcCdq50_EIyk5YJ1asGp_YRlgJnKdtPSx2IK8aMD859ey46XAUGnr=s16000",
+      "star": 1,
+      "specialty": ["Seductress", "Curvy", "Romance", "Bold"],
+      "action": ["Lapdance", "Sensual Teasing", "Striptease", "Nipple Licking", "69 Position"]
+    },
+    {
+      "name": "Sonakshi Sinha",
+      "image": "https://pbs.twimg.com/media/FYbNEXsaAAE27u8.jpg",
+      "star": 2,
+      "specialty": ["Action", "Drama", "Comedy", "Bold", "Curvy"],
+      "action": ["Body Massage", "Erotic Posing", "Anal Play", "Vaginal Sex", "Rope Play"]
+    },
+    {
+      "name": "Jacqueline Fernandez",
+      "image": "https://images.inuth.com/2017/05/2The-latest-photoshoot-of-Jacqueline-Fernandez-is-too-hot-to-handle.jpg",
+      "star": 4,
+      "specialty": ["Comedy", "Dancer", "Bold", "Seductress", "Romance"],
+      "action": ["Pole Dance", "Lingerie Tease", "Groping", "Blowjob", "Spanking"]
+    },
+    {
+      "name": "Parineeti Chopra",
+      "image": "https://pbs.twimg.com/media/FADVJndVkAMj3Hw.jpg",
+      "star": 2,
+      "specialty": ["Comedy", "Drama", "Romance", "Bold", "Mystery"],
+      "action": ["Passionate Kissing", "French Kiss", "Sensual Teasing", "Bondage", "Boobs Job"]
+    },
+    {
+      "name": "Sobhita Dhupawalia",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEjClUrhas5Xniw_Pc6vUaaMRBmpK0daxotJ5YLCjP3HA8toh3lyspafuaC4NzONgGX4tWmqIiylaWMtDws9cc-QN3zO3HzQ_OQa5HkNzqq-7knb27R84WTtW1lfofcI4v6I2A5O8T8EwBjkDk5oEDQTs8hg2_Rd5YJQJALS1h9ywsMXn6efEX3EJ9sK=s16000",
+      "star": 1,
+      "specialty": ["Romance", "Bold", "Drama", "Comedy", "Seductress"],
+      "action": ["Sensual Teasing", "Lingerie Tease", "French Kiss", "69 Position", "Rope Play"]
+    },
+    {
+      "name": "Yami Gautam",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEgJ84RpSiD5lnjnSX4Ww0P7ssgSvmMSoVuSjdA5e9qPMaur2rCHQE5aptaHLamCVHiEFz1IJYkglX8DoMln1z9016s8CRs4QZvk1Gn2nw8EIDqRPImO85_0P96pfmacmT0ksxcGa3mCvx3NUBYRCOIhziaJUGbYTcu2a441pK6Q7SkVTq_wjw1pyoBb=s16000",
+      "star": 4,
+      "specialty": ["Mystery", "Drama", "Action", "Romance", "Bold"],
+      "action": ["Striptease", "Nipple Licking", "69 Position", "Anal Play", "Rope Play"]
+    },
+    {
+      "name": "Aditi Rao Hydari",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEigDEhmFUHbCy0msxslIUxSrcZ2zh11JUdND4YYWYnvhTZNqW8jDEs-9wr6hvpYfQmxG5Zzd-bIK2xYMXGc-9z_RkrffypbYro9w48mcywNvOqhzyqzYaUH393smKxrPEQA4r9QNlI9n4waSKFRIm4FNxPWa9uAsWr3jJNZRv5SrfNIehy6ZtYzi1_P=s16000",
+      "star": 1,
+      "specialty": ["Romance", "Drama", "Bold"],
+      "action": ["Erotic Posing", "Lingerie Tease", "Passionate Kissing", "Vaginal Sex", "Bondage"]
+    },
+    {
+      "name": "Aisha Ahmed",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEgcGbPIe1CBoHihYBmc7Htd6DXtSeuIzZ_aRm_Is0Z4-5ZM9CWxrcMOy1g3TTMvk0PO3MJMfVakA3uz7oj4r0H3F9Aop4DiqyYsJAURE8-RtUC40znbe0PZLV0pRU9delOsyGP3hAk5NwagIa7owfL6ibOUE6miLGDPplFfegmbVlf1r8Y_8fLLhxdm=s16000",
+      "star": 1,
+      "specialty": ["Romance", "Drama", "Bold"],
+      "action": ["Erotic Posing", "Lingerie Tease", "Passionate Kissing", "Vaginal Sex", "Bondage"]
+    },
+    {
+      "name": "Dhanashree Verma",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEgGvb6w92rauzYTL7gIExLjZusNnGpVzt-lY5izlsjbg4y5cfib-qiG_-aMWGnvWSMPv5_n8Ya3-rEbHGNxvcscG5aDLurAbaUS4vcOGJVC0cc9sr3mN8VgC9ikgZj2s7oSKc1m5ivOMPxpTa9A2JnAog1nXw67stbogp2ZWPhutAHH5_0xjvIEB4He=s16000",
+      "star": 3,
+      "specialty": ["Seductress", "Mystery", "Romance", "Comedy", "Bold"],
+      "action": ["Lapdance", "Sensual Teasing", "Striptease", "Nipple Licking", "69 Position"]
+    },
+    {
+      "name": "Mouni Roy",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEjKlIg0rtiN3QVzcxD1uCW6OWI4eVlEtjmIz61n1OR_zm2tiZYBenGcIClJj2C2CMHV2SUqJo8MYNJ3FpBvWEiiBh4Xnug_6tyvukx0pqlnIB_8C3Lph9cqjbCjS2ugBpaaQG1yfP6ca9IxjC1PiLTHIMhmgNv5lveVqzWMkLPiO4wbnWMxFu3cbbtQ=s16000",
+      "star": 4,
+      "specialty": ["Bold", "Dancer", "Mystery", "Seductress", "Drama"],
+      "action": ["Pole Dance", "Striptease", "Groping", "Blowjob", "Spanking"]
+    },
+    {
+      "name": "Hina Khan",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEhnfu3sKdrRWhq-t9SXe0gCSYEIkGhZ7ngQjcepQv5ezCVEl0z2vfedRKfvve0pcHaAw0wngAh2trMKeW58LTYM2WRLyjGuOKCEf4Rd0ujnsbSin1rxof17wJTaleT8G2jWDhav9kH1LRT5HZOBRRjZ-dbeU0ICK8zNWzLVWqbg4es2OflBhvNiYjGB=s16000",
+      "star": 3,
+      "specialty": ["Drama", "Romance", "Bold", "Comedy"],
+      "action": ["Sensual Teasing", "Body Massage", "French Kiss", "Nipple Licking", "69 Position"]
+    },
+    {
+      "name": "Rasha Thadani",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEjWfbZUAOzflETsWJsg4f9NmJ421JlktuvuikPVRBhdHnOqlCf2b9NUzre_0I5an1vpknQz38yl1FCnLG_s53_f11Ka1dLaXO8TgrJ9IEhrW3xJZNzX_QLJcuJB4X48X77ElJpB-5lmEXIzRt67fai1-kEvJlWMbPLRjiB1s9Atuct_FS-EzmuKVrYD=s16000",
+      "star": 3,
+      "specialty": ["Romance", "Comedy", "Drama", "Fresh Face", "Curvy"],
+      "action": ["Erotic Posing", "Groping", "Nipple Licking", "Boobs Job", "Body Massage"]
+    },
+    {
+      "name": "Erica Fernandes",
+      "image": "https://pbs.twimg.com/media/GZiXTdXbwAA83np.jpg",
+      "star": 1,
+      "specialty": ["Romance", "Drama", "Fresh Face", "Comedy", "Bold"],
+      "action": ["Passionate Kissing", "Erotic Posing", "Lingerie Tease", "Boobs Job", "Bondage"]
+    },
+    {
+      "name": "Anushka Sharma",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEjMTyDk0Aamsv-q_B4YuVHMIQiGmCHhXFShbY0Zad50ykBVF2tRU6ELCYBbQ4qLg_nnvMQ5Ac0BtsNmfAwQJ-1hJR2V1BUkJfW4iSXxgbh5v9-KdEWQR9eMrDZ5pmC9FRRowl0TaBudvXLvrmzhUowWW6fCWgjr4wYSKz7Sm6d-oRs2eLi_180EKZSW=s16000",
+      "star": 5,
+      "specialty": ["Seductress", "Mystery", "Romance", "Comedy", "Bold","Curvy"],
+      "action": ["Lapdance", "Sensual Teasing", "Striptease", "Nipple Licking", "Anal Play","Vaginal Sex"]
+    },
+    {
+      "name": "Karishma Tanna",
+      "image": "https://pbs.twimg.com/media/FuXnUPlWwAEl5Ff.jpg",
+      "star": 3,
+      "specialty": ["Bold", "Drama", "Comedy", "Seductress", "Dancer"],
+      "action": ["Lapdance", "Striptease", "Groping", "Vaginal Sex", "Rope Play"]
+    },
+    {
+      "name": "Khushi Kapoor",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEj7zjhCJrwPNJS0WwZu2pk-nBrEq4Qh8fabJmOgW-dBP9_pfF5znzWz0Kh_-GMR0H_byM-rifGsEstT69F3iXoq3N3RwEbztDL23_6_n18snpGSOfnWBJGkL-x-szRAJ8x0o8uzPegoVTATNuRPQzjRfBI9_jntjXt1POp3q51g6GiO4xt8Jb5I0-it=s16000",
+      "star": 1,
+      "specialty": ["Romance", "Bold", "Drama", "Comedy", "Seductress"],
+      "action": ["Sensual Teasing", "Lingerie Tease", "French Kiss", "69 Position", "Rope Play"]
+    },
+    {
+      "name": "Adah Sharma",
+      "image": "https://pbs.twimg.com/media/GNXhjj-XgAELkPM.jpg",
+      "star": 2,
+      "specialty": ["Mystery", "Bold", "Drama", "Comedy", "Romance"],
+      "action": ["Sensual Teasing", "Nipple Licking", "Anal Play", "Spanking", "Bondage"]
+    },
+    {
+      "name": "Kriti Kharbanda",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEj5n5omtL0EgTCFHlg6kQR3HwFOjTvUVEonIRDgHgdVoxBVnl3yBVj2pIeR8wsOy7EGkUHeRyVvK__ew99qqDTcOfxP4CFO3LlkJBTebmdFrNc_tjRKeaN8u2UFAIYyojG968eKn1p6YSRUJFjBElijO43RO1idjdBWHk3M9-IUUj7iLi9d1cptk9v_=s16000",
+      "star": 2,
+      "specialty": ["Comedy", "Romance", "Drama", "Fresh Face", "Bold"],
+      "action": ["Passionate Kissing", "French Kiss", "Body Massage", "69 Position", "Striptease"]
+    },
+    {
+      "name": "Nidhhi Agarwal",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEjXdGc7bOYD6aKCIzSTc7CPvrQrER58iw4LctFPYrBB6uS_7msv2hbJzxKiuKctzhtmefBZz5jCQO-oThNFJkTAW99l9zpup9aCqIZuSv-Arq9Pt6s5hA47zu7X7zrcweI8saELZ8S4nTOsFNBnU_VsJpKRN4bSQWoegU5Vo_AR0d0LfaXTkjsCn_IW=s16000",
+      "star": 2,
+      "specialty": ["Romance", "Dancer", "Comedy", "Curvy"],
+      "action": ["Erotic Posing", "Lingerie Tease", "Boobs Job", "Vaginal Sex", "Pole Dance"]
+    },
+    {
+      "name": "Athiya Shetty",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEi94tMZrPFpQcKyPbfvBO88W1opJLnIiJdS4kiRnm1np3TJKIQbxrgTUGZJNI7nH9wrmY_BMVTV3pGn8aLlzcD45qBT7CF6uyqeC6TnKsGzPa_DKFbmdIDvlpx2TYsr_maTJSO1SBQWiyqV4aKWQG6-xdWV44nLq3HqEUepSX-zScxTUMkxu0N0yPZ6=s16000",
+      "star": 2,
+      "specialty": ["Romance", "Comedy", "Drama"],
+      "action": ["Sensual Teasing", "Passionate Kissing", "Groping", "French Kiss", "Spanking"]
+    },
+    {
+      "name": "Amyra Dastur",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEiQOTSvp8MgEGMIr_4fTbApsAsINa4Wcze4_pbnEtvlf-VjQFonKuKJgTfuqdidXOXHXjYWdDsiPGnENWtFztDtynWTr7QUA6NDBhawhE6rlXJXyYeu-tfjvyfR4o4HkblptnocXgauinw_HvisHNjoXod9uI0KSqgLaUN5T1E8IE26KfxtGH0dbptU=s16000",
+      "star": 1,
+      "specialty": ["Comedy", "Romance", "Mystery", "Bold", "Dancer"],
+      "action": ["Striptease", "Body Massage", "Nipple Licking", "69 Position", "Bondage"]
+    },
+    {
+      "name": "Neha Sharma",
+      "image": "https://pbs.twimg.com/media/F5PW9coawAAM5FO.jpg",
+      "star": 3,
+      "specialty": ["Bold", "Romance", "Drama", "Seductress", "Curvy"],
+      "action": ["Lapdance", "Erotic Posing", "Lingerie Tease", "Blowjob", "Anal Play"]
+    },
+    {
+      "name": "Kavya Thapar",
+      "image": "https://pbs.twimg.com/media/GuYR7S-WQAAzQWd.png",
+      "star": 1,
+      "specialty": ["Romance", "Action", "Dancer", "Bold", "Curvy"],
+      "action": ["Lapdance", "Sensual Teasing", "Body Massage", "Nipple Licking", "Spanking"]
+    },
+    {
+      "name": "Yukti Thareja",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEiwme4gS2W3dTZNlwz2x1mPMKTr9SRaWz3J6kgOINuNRHWpFK4kr8vkpUUjOGlW2h-hOkQO3WpjJSSWBb0k52m6PGynJSfGsJdUb1kmnJXXC6FeX_y23XfZxO62_-MyzCcPMRFv27KCYdHHvJCuB-PIvx1Fd3YAfFBTpK-zjxKI1NGFxnGUiGJYjj_4=s16000",
+      "star": 1,
+      "specialty": ["Bold", "Fresh Face", "Seductress", "Curvy", "Dancer"],
+      "action": ["Pole Dance", "Erotic Posing", "Lingerie Tease", "Boobs Job", "69 Position"]
+    },
+    {
+      "name": "Rhea Chakraborti",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEgVKroJMnUO-TiC8YmtUrqDk3afYLdmYaP02X2_by_u2RdxkLEX9EZU7RJ7ovgiAyqcwtr5cCC1Pw1f3wAeKY9GSXmsxsxSR_TJiLN4s3vZYN7uHibEAgrfRi3moXeki2h10faFqTFjQ2zcuIz10mfZdshYSTg17zdHOxIED8qtTJBdolRJXq_N7zyK=s16000",
+      "star": 2,
+      "specialty": ["Romance","Bold", "Seductress", "Curvy"],
+      "action": ["Erotic Posing", "Sensual Teasing", "Striptease"]
+    },
+    {
+      "name": "Shreeleela",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEiqPoA6SnqPfqw_jDRh2P92VznYSmnMFt8cvGskiSIL5Zl67pHh2FpEqInIkiciHgIASH-3tUmGc9jYz1Az42HDbzCvhwnWK9qJUMM0eyf05DGT4cQaFdKAqExkc6Q7D9usnKz-PmItQE7Dbmf_OWz8zvpWOyC7Mkp8cwxgJ_XaSGUqprvX-Se-aEy2=s16000",
+      "star": 1,
+      "specialty": ["Bold", "Fresh Face", "Seductress", "Dancer"],
+      "action": ["Pole Dance", "Erotic Posing", "Lingerie Tease", "Boobs Job", "69 Position"]
+    },
+    {
+      "name": "Kanika Mann",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEjQG8tAg7jekOsT2r1DMcURQOhQB_yqiTuq9Vqx-P7jnwKgbOR9qNWOIiwZCKaauoDQye-eKsuBoL5XlWJ_YGyxzOGhJV-gKfNWpf3j_bKvURgVWZ1-ZT4QX0d9eVRX-TBiIgRlqHdVRJJ7VkL7grfEXOd5b6ar9Oguu7MRy6XrsRoqCRL7BezvX7Dt=s16000",
+      "star": 3,
+      "specialty": ["Comedy", "Drama", "Romance", "Bold", "Fresh Face"],
+      "action": ["Passionate Kissing", "Groping", "French Kiss", "Bondage", "Rope Play"]
+    },
+    {
+      "name": "Sandeepa Dhar",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEi-LpAFuhNIWRsDbO1IPYpZUY35Kx6uaOsWb9h84zphNer2B8qAwwOlK425TsoHR1W1QA2_djm3whmiA1DTcKnXFg3229XOyvie8HvOXEKwCUqBMc5EwqpsfdjeUAfQ2XsadmLDyjUW4yLDA0B1aoKIACLhZzQqhwo5VT3H88VWetwTAyzengVJe--6=s16000",
+      "star": 3,
+      "specialty": ["Romance", "Drama", "Comedy", "Bold", "Dancer"],
+      "action": ["Passionate Kissing", "Erotic Posing", "Lingerie Tease", "69 Position", "Spanking"]
+    },
+    {
+      "name": "Priyanka Chopra",
+      "image": "https://pbs.twimg.com/media/FIWx80cWYAAQCsT.jpg",
+      "star": 5,
+      "specialty": ["Action", "Drama", "Bold", "Seductress", "Romance"],
+      "action": ["Striptease", "Blowjob", "Vaginal Sex", "Anal Play", "Bondage"]
+    },
+    {
+      "name": "Kareena Kapoor Khan",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEg6kiOLF5udTmbYk-dcg_iCiz985MDqc0aJ3Wy9ChxJ5lgjedsayQTB243Oa0_3H8wMJlnsFtP1o2tgsoyHOeIwkdHmJLQi8y49YTE2BbOWIuX0FkLUt-y6DaWf6ECh8qOlpqCGtOhKL6s42MSZ9L9v43Xp3PtgHglThiDDmdoK_Luax6Qe5kjOs0am=s16000",
+      "star": 5,
+      "specialty": ["Romance", "Comedy", "Drama", "Bold", "Dancer"],
+      "action": ["Lapdance", "Sensual Teasing", "Passionate Kissing", "French Kiss", "Boobs Job"]
+    },
+    {
+      "name": "Ileana D'Cruz",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEhw2NYS7nuSaTPNpVnOKgqqvWBqDiWpLHF0ZoX3hHFJVhWPP0zawQV_EhguUSOVR9ZVrxDiimuWJHpw3veQn4EgMRL4kULTiMM6Itv2Ai2zIXd-XDU8-O_HOaUSRyFlLBt6-4w4EyCIFJ9D-x3MlSdYrhq0sAFXHI-06W80n2Nlu-ZyGhOhnlYdP9Kg=s16000",
+      "star": 4,
+      "specialty": ["Romance", "Comedy", "Bold", "Curvy", "Drama"],
+      "action": ["Erotic Posing", "Groping", "Nipple Licking", "Vaginal Sex", "Rope Play"]
+    },
+    {
+      "name": "Anushka Sen",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEhEfvh7ABVHTalKnKx_aIhTCM__ApGC3p7zZRo56lJmefbEKaAl9mtF7MUYu7iKETGKMCH8TDB_bTKU0UWdqJfMATdDjKwoz3DQEThpDlAxj85f-YaMRAoYfW7jemvJFSiak2mQHqSSDJPtIBLS5StPt73UiAJ_KFqVk0tubgNDCezucIb04wRe3Zcy=s16000",
+      "star": 3,
+      "specialty": ["Drama", "Romance", "Comedy", "Dancer"],
+      "action": ["Sensual Teasing", "Lingerie Tease", "Body Massage", "French Kiss", "69 Position"]
+    },
+    {
+      "name": "Iswarya Menon",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEirTIRJvrJD3wafei_2eU94sz4QM_4uLT7yr--Ih98pAuuMR5yBo6NDLtoXDLjV_PhrSQKKhhXq-BcR0talzySKEnDBMu4brFQsrnegestiIRA4oLegyiJTgQeOwsesFHcQeKlTGSS6fm98jlTapNhoYg1sRuO-xqAeYGoTstnwmBd39eLH0xe9OYHA=s16000",
+      "star": 3,
+      "specialty": ["Drama", "Romance", "Comedy", "Seductress"],
+      "action": ["Sensual Teasing", "Lingerie Tease", "Passionate Kissing", "French Kiss", "69 Position"]
+    },
+    {
+      "name": "Shweta Tiwari",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEily_lCdWSOGONXmO1nENFftfqV81m8E-zDR0WlhpUV8w-NVSWuw-g81WKIiWifHzNdevm8j0owYPtb93M-w935k0yfDJEaEQycmqUHunmIUMIgQbKobu8NAU5K5wL2rh_bmTdcYpQT6mb8XV8-HvvTBs6Oq988sIeaEhtj4_kkniqsSKG3hKqVBal1=s16000",
+      "star": 3,
+      "specialty": ["Drama", "Bold", "Romance", "Comedy", "Seductress"],
+      "action": ["Striptease", "Passionate Kissing", "Blowjob", "Spanking", "Bondage"]
+    },
+    {
+      "name": "Rashi Khanna",
+      "image": "https://pbs.twimg.com/media/GnLzRVdaAAA5LKv.jpg",
+      "star": 2,
+      "specialty": ["Romance", "Comedy", "Drama", "Fresh Face", "Curvy"],
+      "action": ["Erotic Posing", "Groping", "Nipple Licking", "Boobs Job", "Anal Play"]
+    },
+    {
+      "name": "Ayesha Khan",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEhZsFfo5dFKhS2a61nWfkqmB3bYxQl7czFpLOjNA_d--8-eocWXYf0ENZ43tJak9d-xF1rbdGUuIBU9RHrhMt3EhTUfv2HiGKxfFxC1mOF7m2GqMBYTNo3E1a8iJ70nXuXsWYq4RSyVJHjMii36LUDpkFa123yXsdlQ1fR_0uehdPzxyHtrl2XZeAHb=s16000",
+      "star": 4,
+      "specialty": ["Bold", "Dancer", "Seductress", "Curvy", "Romance"],
+      "action": ["Lapdance", "Striptease", "Passionate Kissing", "Blowjob", "Vaginal Sex"]
+    },
+    {
+      "name": "Vaani Kapoor",
+      "image": "https://pbs.twimg.com/media/EAePFK1U0AEB0px.jpg",
+      "star": 3,
+      "specialty": ["Romance", "Bold", "Drama", "Comedy", "Seductress"],
+      "action": ["Sensual Teasing", "Lingerie Tease", "French Kiss", "69 Position", "Rope Play"]
+    },
+    {
+      "name": "Esha Gupta",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEirWVb1a-kgGKW-_KKH7k2V4vvkkr0eIo31Glt34E26gM83WnLjTnCQOZq-vjmckfHv_H9bWlTEg_XvPPFJOPrzP6-cnhoU2v8B7vuqMYtkYYNupM9AB3qdLkF2bJ9te8-enWyAPRYYVAkNH-TxVsAQfCje8IYXKRXbLkAygu-sv5rosvUwqfZPfGni=s16000",
+      "star": 4,
+      "specialty": ["Bold", "Seductress", "Mystery", "Drama", "Curvy"],
+      "action": ["Pole Dance", "Erotic Posing", "Groping", "Nipple Licking", "Bondage"]
+    },
+    {
+      "name": "Katrina Kaif",
+      "image": "https://pbs.twimg.com/media/GCBrI48WQAA3QtG.jpg",
+      "star": 5,
+      "specialty": ["Action", "Romance", "Dancer", "Bold", "Comedy"],
+      "action": ["Lapdance", "Striptease", "Passionate Kissing", "Body Massage", "Vaginal Sex"]
+    },
+    {
+      "name": "Anuja Joshi",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEjNHocEwFt2Q0bMRQToW5VJnKcMEI5FXdZEijGX6gFCqltQsJ4etBNNi_vx9K3XhrDKg_RAQqbzLafBxulZRHt7c8tVzTwvkUuSsNb-krxO_388vg7pyCm1eqiF3Tby_X06tN3XDwRrc9bxuFl5PBtpEcq3RO7Dy4xXN9hpAtpfQmsnG91dEEERoKlj=s16000",
+      "star": 2,
+      "specialty": ["Bold", "Drama", "Mystery", "Romance"],
+      "action": ["Striptease", "Groping", "Blowjob", "Vaginal Sex", "Anal Play"]
+    },
+    {
+      "name": "Rashika Dobriyal",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEgP9mzn-pnra40cWYFLYq-IxqZscrnyXkjKH2ayjb5ISonk26ZrWWafVxN_MgxJ5VhVz76CR2GWFHMaQ-GjHWCjY9gd8YFjilFW8L_xSaMfsXWDpzuLkmP0QWFUDliCuymTzGNf3Mi2G_ggeECIJGnycrb_EsvaPXwEqTAZbzLR_a757Yk5pbHH6_dh=s16000",
+      "star": 1,
+      "specialty": ["Romance", "Curvy", "Fresh Face", "Bold", "Comedy"],
+      "action": ["Passionate Kissing", "French Kiss", "Body Massage", "Sensual Teasing", "Erotic Posing"]
+    },
+    {
+      "name": "Shubhna Agrawal",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEhdxZ4m7zvU9AptrGGPXinTP04PYlIisYqPY5SPO9E1gXwoxFZgw5FZ9lCzyAminXFoN3_6tFFxmfRyq-SBTb1-DYXbtjlwp-GZXfnLR60hR93i1aFXyYOQ5FhMjV8BdbSeTzpZxnYFkqH_W0AB2GQiPsuqlyJCaYj76wsHkLBYNNwiWNEoW5lpZq54=s16000",
+      "star": 1,
+      "specialty": ["Bold", "Seductress", "Curvy", "Fresh Face", "Dancer"],
+      "action": ["Erotic Posing", "Striptease", "Sensual Teasing", "Lingerie Tease", "Groping"]
+    },
+    {
+      "name": "Gayatri Bhardwaj",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEhk28fZ8tBL9yD2vrcvbmzMz7Cpce5N1RoRCM8LcA9_WRihCDQPtrYryXBO_uit9JnCRbSkJO7-zwW21KshcGjMGaqT5kqX9HEDDk-_UTtCAgq5d2Z92LMWhpr6uDIfNhIRnrmEXr_G9mvTtq4geH3c2XWcaO2KtiAuegnJxcWnDWgCVHUL10yOFB5g=s16000",
+      "star": 3,
+      "specialty": ["Romance", "Mystery","Drama","Seductress"],
+      "action": ["Erotic Posing", "Groping", "Blowjob", "Vaginal Sex", "Spanking"]
+    },
+    {
+      "name": "Sonarika Bhadoria",
+      "image": "https://pbs.twimg.com/media/C1i5KwgXAAEZ8qC.jpg",
+      "star": 1,
+      "specialty": ["Drama", "Romance", "Mystery", "Bold", "Dancer"],
+      "action": ["Sensual Teasing", "Nipple Licking", "Boobs Job", "Vaginal Sex", "Rope Play"]
+    },
+    {
+      "name": "Jannat Zubair",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEiYBO9knwoenaR_YqW7-PiNqnN9AeCxGK48zuubnvSKlzxZvNcwlWRC_c0ofkNNbd3a-4evU5axoK-zRLkH5C3PQFPl_zMTKT_CkOXlqib6MZdotnVJf1_JXRcupkWepfE_nJ5jyw685Y-oM9liio9R5DN4DuJVswDh3s8gsJTw0_W3pvD7Rub0kMHB=s16000",
+      "star": 2,
+      "specialty": ["Drama", "Romance", "Comedy", "Bold"],
+      "action": ["Passionate Kissing", "French Kiss", "Body Massage", "Erotic Posing", "69 Position"]
+    },
+    {
+      "name": "Akansha Ranjan",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEhlhuU6KoQP0kab5s0ouMfouhEXMeUqWOB0cZFZNI_TmHcHdgG-xROD8qZVWRZpiRrUz1Y3j2M057LuIVxh2tmiilKTECFAQ3q_LZ_rk-lpol4J1hji5zFWMRcp03braqKq8VLXdhijn276f43QDxThm4xF9ZuqGkQJLKfIJS3Ap7r_QBjG1qVsJlIz=s16000",
+      "star": 2,
+      "specialty": ["Drama", "Bold", "Fresh Face", "Romance"],
+      "action": ["Sensual Teasing", "Passionate Kissing", "Body Massage", "French Kiss", "Erotic Posing"]
+    },
+    {
+      "name": "Ahsaas Channa",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEhdTVhMrmENjkiAN3hj1FtQ9h5DAmnaOZS51ynyQrgYMlMo6IEQd6llzf_1O05CwP1ybjo8dBHA8GhlDF7Gd3BC9ANgDqr1pxGLkdZgQUqznkzWj7-8HmW_MqFGL2zR9q91AhSNyllgOkJ384LHDdgnxWuXWQuZUOzyZfvyjDI93Y4W1Q5e8GCFWgG0=s16000",
+      "star": 3,
+      "specialty": ["Comedy", "Drama", "Curvy", "Romance", "Bold"],
+      "action": ["Lingerie Tease", "Striptease", "Groping", "Nipple Licking", "Bondage"]
+    },
+    {
+      "name": "Anveshi Jain",
+      "image": "https://pbs.twimg.com/media/F4sTJvRaIAA7uO3.jpg",
+      "star": 3,
+      "specialty": ["Bold", "Seductress", "Mystery", "Drama", "Curvy"],
+      "action": ["Striptease", "Blowjob", "Vaginal Sex", "Anal Play", "Bondage"]
+    },
+    {
+      "name": "Simran Kaur",
+      "image": "https://pbs.twimg.com/media/GykJ3QSXoAEPFOD.jpg",
+      "star": 1,
+      "specialty": ["Romance", "Comedy", "Bold"],
+      "action": ["Sensual Teasing", "Lingerie Tease", "French Kiss", "Nipple Licking", "Bondage"]
+    },
+    {
+      "name": "Preity Zinta",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEj59x0UDn86PkYPoZklBV7YVh4PYpp5Hvj3qihlI2KztSUW7Ir2BA9PJw1eFCFwLv3rqaYIV5v5K5rv1e7R0h2S0eiQu6hUjuFt7qKD2KlCvPkMXx1-UlaW-BDgE-EHCxbNgGnBpMZltlV_DIBP84lJVMJeHEL8AqbpeDS3lwHFCjzvjlJu12QYrzgi=s16000",
+      "star": 3,
+      "specialty": ["Bold", "Seductress", "Mystery", "Curvy","Romance"],
+      "action": ["Anal Play", "Blowjob", "Vaginal Sex", "Lapdance", "Bondage","Spanking"]
+    },
+    {
+      "name": "Vidya Balan",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEj5I2v39Idz9osRs5-RAmTLO5arvbqSBQ5G0ZrA-dDGBo4jP5DnifSBM5CzU8Y8UdNdeqpTa2DKRgiz36fHrYJgDWslEvCBhfXPu40k_T4jCdTYA4-6n8pNVdxV-LKPQ_ppaz36We-CkR6w3X3cTGtOOLl2ziWwYvDsnkLGzZ6RRhvc2B4r8j70x8vt=s16000",
+      "star": 4,
+      "specialty": ["Drama", "Curvy", "Dancer", "Romance", "Seductress", "Bold"],
+      "action": ["Erotic Posing", "Groping", "Blowjob", "Vaginal Sex", "Spanking"]
+    },
+    {
+      "name": "Roshni Walia",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEgk_8LLEi_2d2Lh2JFbSTjHktLhukAZE0eieL8LvcCefwqnXM47w2FHM_RlpTsQDhl1RREZXh60rDNJUJ9W6Fqp1PO7eMQeMHg2mpG-Y_kSRLupNdRpTOEodVirSNz4L2M7dWK7iKFWhc68A6tfXTcmAvfI9nYY23sbu7hbqCQ1EyejIslRpDVbyQ40=s16000",
+      "star": 3,
+      "specialty": ["Dancer", "Curvy", "Romance", "Bold"],
+      "action": ["Erotic Posing", "Groping", "Blowjob", "Vaginal Sex", "Spanking"]
+    },
+    {
+      "name": "Simrat Kaur",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEhsbuftN8guZhs_oqy6hVng69H4_oXjJGjmBhUvEXc26-Ii1roa2pOFjZ2VAmWmMA0SiQEEgiFZB3NRfFboIMIzlOKmNIKsPR3nKq5CkgibQAro-7KdwDSmhngntZgLZpWaL3kjWt1bjK2cAAWBe5u7AmG3jZnBFQfmKqKe3RxRxSjJD8pMpLcwgcG8=s16000",
+      "star": 1,
+      "specialty": ["Romance", "Comedy", "Bold","Seductress"],
+      "action": ["Sensual Teasing", "Lingerie Tease", "French Kiss", "Nipple Licking", "Bondage"]
+    },
+    {
+      "name": "Ashnoor Kaur",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEiRI1PF9l7jEhul1JMC1qC1NFuI0tE6Ics_IhFa37-G1zXBAOyVMdONNfHXVrgSruYdwIRJTWAR72pDaIjIuMA2SOLswljnBwUw_A2NCYbiopT4jyktqiaVTlAi3prtDr1pP5_B5PJMuoaSufg63S19PLfS5-Zr3MUSmvd1kWlvDiqhaywWEELdwVbN=s16000",
+      "star": 1,
+      "specialty": ["Comedy", "Curvy", "Romance","Drama"],
+      "action": ["Erotic Posing", "Groping", "Blowjob", "Vaginal Sex", "Spanking"]
+    },
+    {
+      "name": "Revathi Pillai",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEhzu0TiGbJxcK5P26RaPkSHbU82u9mofeY7M4zUmARBZQzLXTsp8jDKEsiX0AQSKjGY-kY9HQOiC6QADNSbCsNXkLoV0sIG6M8P5L84ZSOAVRfFAXN70jWy3ItYmG0F_9LUV7kLTC56gwnTxdcjZqj8b77c_go84R5wbXltFZs73SQCrHVf4yt6rahF=s16000",
+      "star": 2,
+      "specialty": ["Bold", "Dancer", "Seductress", "Curvy", "Romance"],
+      "action": ["Lapdance", "Striptease", "Passionate Kissing", "Blowjob", "Vaginal Sex"]
+    },
+    {
+      "name": "Barkha Singh",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEgglgBPqRuVVOO92ds432Dq4JR0LG2bfNqvmhnC_vsovm0MenRuEcNPvPrkfYykoVDW-DTYuo5trWgWm68rkXfMKRtYTAUp9di63R5c_grI84C07wM_NCVEtOVZQ48iX5D5XYQkrv5TDWy5jHoCE4MZTFGkA7jD1Ldf0fLU74HqrhEPA0lsyqac4FQq=s16000",
+      "star": 3,
+      "specialty": ["Romance", "Mystery","Drama"],
+      "action": ["Erotic Posing", "Groping", "Blowjob", "Vaginal Sex", "Spanking"]
+    },
+    {
+      "name": "Nikita Dutta",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEgTJP5cBmGhFfi-0A6m2MhMxOz57WWbCZFqv93dlR1tOIpuUykpWX6GsB4Ynw0Ins3TyhQXJEVzAVvsFCeZZlbaPEn-zNZsBGION8nTX4rxPNrbkM1qWJhciP_5iyKouLTRX5QVk0wcxrrcmOX0wos43PC9btuXg2VPLJ8mpbWBG5e0ctZ_cJSEOsbF=s16000",
+      "star": 3,
+      "specialty": ["Romance", "Mystery","Drama","Bold","Seductress"],
+      "action":["Passionate Kissing", "French Kiss", "Body Massage", "Sensual Teasing", "Erotic Posing"]
+    },
+    {
+      "name": "Jonita Gandhi",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEj3w-hCGXH2JNwEOTFmAER7FcvfkCSi2xULf9HoTIpsYDRJMhMRRLFeTa52NdB55tMj62E6udu_2M1K1kMn28DDb1aHyu9f2Mx5AX2Wz40pA4r8hvJqjx7DziaBDWAIYkLI0oRD8aq-fOxmT_rFQyTs8N0HiOCZJdK-_HoCht4lksGWDgz-2rUBZGpZ=s16000",
+      "star": 2,
+      "specialty": ["Romance", "Dancer","Drama","Bold","Seductress"],
+      "action": ["Erotic Posing", "Groping", "Blowjob", "Vaginal Sex", "Spanking"]
+    },
+    {
+      "name": "Nargis Fakhri",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEi6QhG5IcmiC_qs0MAD1492JjIgGbpd7pWxC41slR-0-HTAqn7XKAjkC-XocQhPq7r8vbk0UiW2e5WAgx2HCWvHT9hPr_NxxxJagIjLsZ7U2XSz7fAt2ZD2kvzrdahsPrQZhc-3sh9kGG0_rgGYsB1ivgt5hDjMdbEIkxYXrKtm-IG-e1QaBUv9lX3T=s16000",
+      "star": 4,
+      "specialty": ["Romance", "Dancer","Drama","Bold","Seductress"],
+      "action": ["Erotic Posing", "Groping", "Blowjob", "Vaginal Sex", "Spanking"]
+    },
+    {
+      "name": "Tridha Chaudhary",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEhsVO31maBa0nzZkTOEq0QLfZuW8870GyGctl8uIXaRDu_AL0ee6IyW1993eRhl8rZZt9a2LRhUwBaSOzXMm4QvtRjwoC1b35rbqnAkiawdMvMb8iNDJNRT-eMkR3GHPwxlAfsfyoCBtFIs-wn83Q191BF_M31GoPnLbC7JCpC4z-Kt4WQSeGJTlMOM=s16000",
+      "star": 2,
+      "specialty": ["Romance", "Mystery","Drama","Bold","Seductress"],
+      "action":["Passionate Kissing", "French Kiss", "Body Massage", "Sensual Teasing", "Erotic Posing"]
+    },
+    {
+      "name": "Shanaya Kapoor",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEiUqcGWZfWhHTLOqGjmShkb5WHujwbVSAf1bWX5671rX9WMlQ-uvJHRkSNOOdJgV6whIsRBLJ9i9B8C_-qj2rjtqsVvgijIyKXsAUB-5P-U72b9IPUCOlNhMcz0hGDMXLnYE1io6vuqC4RZ0KCdXv0_Em-AVcQ19VHWKm_GRFCPsFNcKzZygFCjviHi=s16000",
+      "star": 1,
+      "specialty": ["Romance", "Comedy", "Bold","Seductress"],
+      "action": ["Sensual Teasing", "Lingerie Tease", "French Kiss", "Nipple Licking", "Bondage"]
+    },
+    {
+      "name": "Malaika Arora",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEiRwJwvK-Vsmd-eX3zUMRGRTVQ2E3nWlnU-iRsnk9A9OCAnMXfFnlVOOX8ulBkNaArn-N5B-8qom3LkgRJUbn_wRoNKfYah6j3N7itGcMo1dc98V7h5sXeHDzxTUKOTCdfPPonTocqpToQ5GExhCWxuDImR_3mdcm_ChHu0avleMq1YWPqF6OzwmlsX=s16000",
+      "star": 5,
+      "specialty": ["Bold", "Seductress", "Mystery", "Drama","Romance"],
+      "action": ["Striptease", "Blowjob", "Vaginal Sex", "Lapdance", "Bondage"]
+    },
+    {
+      "name": "Shilpa Shetty",
+      "image": "https://blogger.googleusercontent.com/img/a/AVvXsEiH2z0iNH53zFMlm3_JWjA7JC0PPRlLmEDAtSDdw1gF1m0iNB4ztW_M9FTw_6VsvnvEQ7oyyADTSykZZs5qeoQDe85Tqm2b3OV_d6x0-iEcsCqI3GZK0eooRNt2qBdZ312BmgCwZLd_guMw4hHFczRL2b_DnAY1wS-rt-UzynpNR9XeRW1VLq_oo3Wr=s16000",
+      "star": 4,
+      "specialty": ["Bold", "Seductress","Drama", "Dancer","Romance"],
+      "action": ["Striptease", "Blowjob", "Vaginal Sex", "Lapdance", "Bondage"]
+    }
+  
+  ]

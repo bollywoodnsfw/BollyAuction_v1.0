@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <title>Actress Auction Game</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+  <div class="container">
+
+
+    <div class="home">
+
+      <div class="welcome">
+        <h1>Actress Auction Game</h1> <br>
+        Hi <%= user?.name || "User" %>
+      </div>
+      <div id="home-options-btn">
+        <% if (isLoggedIn) { %>
+            <button onclick="HomePlay()">Play</button>
+        <% } else { %>
+            <button onclick="ShowLoginModal()">Login</button>
+        <% } %>
+        
+        <button class="btn-secondary" onclick="HomeHTP()">How to Play</button>
+        <p id="how-to-play" style=" display: none;  text-align:left; font-size:15px; color:#d0d0d0; line-height:1.6; background:#1e1e1e; padding:20px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.4); margin-top:20px;">
+          <strong style="font-size:20px; color:#ef6c00;">🧡 How to Play — Actress Auction Game</strong><br><br>
+
+          <strong>🎯 Objective:</strong><br>
+          Compete with other players in a live auction to build the most valuable actress portfolio. Players are ranked by their <em>total score</em> based on their purchases’ value and spending efficiency.<br><br>
+
+          <strong>🏠 Step 1: Create or Join a Room</strong><br>
+          • Click <b>Play → Create Room</b> to host a new game.<br>
+          • Or <b>Play → Join Room</b> and enter a room code shared by a friend.<br>
+          • Room settings include money per player, bid time, and purchase limits.<br><br>
+
+          <strong>💰 Step 2: Game Setup</strong><br>
+          • Each player starts with virtual money (usually $500–$1000).<br>
+          • The number of actresses = <em>Actress Lot Multiple × number of players</em>.<br>
+          • Each actress has a base price and image revealed during bidding.<br><br>
+
+          <strong>🔨 Step 3: Bidding Phase</strong><br>
+          • A lot (actress) appears with a timer (15–30s).<br>
+          • Place your bid — each new bid must be at least <b>$5 higher</b> than the last.<br>
+          • When time runs out, the <b>highest bidder wins</b> that actress.<br><br>
+
+          <strong>🧍 Step 4: Player Management</strong><br>
+          • Track your remaining money and purchased actresses in your player card.<br>
+          • You can buy only up to the <em>Actress Purchase Limit</em> (or unlimited if “No Limit”).<br>
+          • When the limit is reached, your <b>Bid</b> button disables automatically.<br><br>
+
+          <strong>🏁 Step 5: Auction End & Scoring</strong><br>
+          • When all lots are sold, the game ends automatically.<br>
+          • <b>Score = Sum of (Base Price ÷ 5) for all owned actresses</b>.<br>
+          • The final screen shows your <b>rank</b>, total spent, and remaining money.<br><br>
+
+          <strong>✨ Bonus Tips</strong><br>
+          • Be active — missed bids might lose valuable lots.<br>
+          • Budget smartly; don’t overspend early.<br>
+          • Click “ℹ️” beside a player to see their collection.<br>
+          • You can rejoin an active room if disconnected.<br>
+        </p>
+
+      </div>
+      <div id="home-room-btn" style="display: none;">
+        <% if (user && user.rank === "Admin") { %>
+            <button id="createRoomBtn">Create Room</button>
+        <% } %>
+        <button id="joinRoomBtn" class="btn-secondary">Join Room</button>
+      </div>
+
+
+      <div id="joinForm" style="display: none; margin-top: 20px">
+        <input type="text" id="joinCode" placeholder="Enter Room Code" />
+        <button id="submitJoin">Join Room</button>
+      </div>
+
+      <div id="public-rooms" style="margin-top: 20px">
+        <div></div>
+
+
+      </div>
+
+
+    </div>
+
+    <div class="room" style="display: none">
+      <div class="room-header">
+        <h3 style="margin-top: 10px;">Room Code: <span id="roomCode" class="room-code"></span></h3>
+        <div id="roomControls">
+          <button id="startGameBtn" style="display: none">Start Game</button>
+          <button id="deleteRoomBtn" style="display: none" class="btn-secondary" onclick="DeleteRoom()">Delete
+            Room</button>
+          <button id="exitRoomBtn" style="display: none" class="btn-secondary" onclick="ExitRoom()">Exit
+            Room</button>
+        </div>
+      </div>
+
+      <div class="player-list">
+        <h4>Players:</h4>
+        <ul id="playersList"></ul>
+      </div>
+
+      <div class="room-details">
+        <div id="detailSummaryToggle" class="detail-summary collapsed">
+          <div class="summary-line">
+            <div><strong>
+                <h4>Room Rule Details:</h4>
+              </strong> <span id="detailSummaryText">Click to view</span></div>
+            <span class="arrow">▼</span>
+          </div>
+          <ul id="detailSummaryList"></ul>
+        </div>
+        <div id="lotSummaryToggle" class="lot-summary collapsed">
+          <div class="summary-line">
+            <div><strong>
+                <h4>Actress Lots:</h4>
+              </strong> <span id="lotSummaryText">Click to view list</span></div>
+            <span class="arrow">▼</span>
+          </div>
+          <ul id="lotSummaryList"></ul>
+        </div>
+        <!-- Edit Room Details Modal -->
+        <div id="editRoomModal" class="modal" style="display: none;">
+          <div class="modal-content">
+            <span class="close" onclick="document.getElementById('editRoomModal').style.display = 'none';">&times;</span>
+            <h2>Edit Room Details</h2>
+            <form id="editRoomForm">
+
+              <label for="newRoomType">Room Type:</label>
+              <select id="newRoomType" name="newRoomType">
+                <option value="Private">Private</option>
+                <option value="Public">Public</option>
+              </select>
+
+              <label for="newmoneyPerUser">Money per Player:</label>
+              <select id="newmoneyPerUser" name="newmoneyPerUser">
+                <option value="500">500</option>
+                <option value="600">600</option>
+                <option value="700">700</option>
+                <option value="800">800</option>
+                <option value="900">900</option>
+                <option value="1000">1000</option>
+              </select>
+
+              <label for="newbidTime">Bid Time (sec):</label>
+              <input type="number" id="newbidTime" name="newbidTime" min="15" max="30" required>
+
+              <label for="newactressMultiplier">Actress Lot Multiple/player :</label>
+              <input type="number" id="newactressMultiplier" name="newactressMultiplier" min="8" max="12" required>
+
+              <label for="newactressPurchaseLimit">Purchase Limit/player (set 0 for no limit): </label>
+              <input type="number" id="newactressPurchaseLimit" name="newactressPurchaseLimit" min="0" max="12" required>
+
+              <button type="submit">Save Changes</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="auction-table" id="auction-table"></div>
+
+    <div class="result" id="result-screen"></div>
+  </div>
+
+
+
+  <div id="fullScreenImageContainer" class="image-overlay" onclick="closeFullscreenMedia()">
+    <img id="fullScreenImage" src="" alt="Full screen view">
+  </div>
+
+
+
+    <div id="loginModal" class="hidden login-box "  >
+
+      <form id="loginForm">
+        <h1 class="form-head">Login</h1>
+        <div>
+            <label for="identifier">Email/Username :</label>
+            <input type="text" id="identifier" name="identifier" required>
+            
+        </div>
+        <div>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        <button type="submit">Login</button>
+
+        <p>Don't have an account? <a href="/auth/signup">Sign Up</a></p>
+    </form>
+    </div>
+
+
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const currentUser = "<%= user?.username || null %>"; // from EJS
+  </script>
+  <script src="/js/script.js"></script>
+  <script src="/js/login.js" ></script>
+</body>
+
+</html>
