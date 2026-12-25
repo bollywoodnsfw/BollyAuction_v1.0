@@ -3,6 +3,8 @@ const AuctionRoom = require("../models/AuctionRoom");
 
 const auctionUsers = new Map(); // roomCode -> Map(username -> socketId)
 const lastBids = [];
+const endingRooms = new Set();
+const pendingForcedEnds = new Set();
 
 async function onJoinAuctionRoom(io, socket, { roomCode,username }) {
     socket.join(roomCode);
@@ -51,7 +53,8 @@ function onBidPlaced(io, socket, fullRoom) {
     const roomCode = fullRoom.roomCode;
   
     io.to(roomCode).emit("update ui", fullRoom);
-    io.to(roomCode).emit("reset timer",fullRoom)
+    io.to(roomCode).emit("reset timer",fullRoom);
+    io.to(roomCode).emit("bid placed",fullRoom);
 
     const existing = lastBids.find(b => b.roomCode === roomCode);
     if (existing) {
@@ -62,12 +65,19 @@ function onBidPlaced(io, socket, fullRoom) {
 
   }
 
-  async function handleBidEnded(roomCode, io) {
+  async function handleBidEnded(roomCode, io, force = false) {
+
+      // Prevent duplicate settlement
+      if (endingRooms.has(roomCode)) {
+        if (force) pendingForcedEnds.add(roomCode);
+        return;
+    }
+
     try {
 
          // --- Get last bid record for this room ---
          const lastBidEntry = lastBids.find(b => b.roomCode === roomCode);
-         if (lastBidEntry) {
+         if (!force && lastBidEntry) {
              const diffSeconds = (Date.now() - lastBidEntry.lastTime) / 1000;
  
              if (diffSeconds < 14) {
@@ -136,11 +146,27 @@ function onBidPlaced(io, socket, fullRoom) {
         // Save the updated room state
         const updatedroom = await room.save();
 
+        // Remove previous lot's bid timestamp
+const lastBidIndex = lastBids.findIndex(
+    b => b.roomCode === roomCode
+);
+
+if (lastBidIndex !== -1) {
+    lastBids.splice(lastBidIndex, 1);
+}
+
         // Emit the "bid ended" event to the client to trigger next bid logic
         io.to(roomCode).emit("bid ended", updatedroom);
 
     } catch (err) {
         console.error("Error in handleBidEnded:", err);
+    }
+    finally {
+        endingRooms.delete(roomCode);
+        // Process a forced ending that arrived while settlement was running
+        if (pendingForcedEnds.delete(roomCode)) {
+            void handleBidEnded(roomCode, io, true);
+        }
     }
 }
 
@@ -182,6 +208,45 @@ module.exports = (io, socket) => {
         const room = await AuctionRoom.findOne({ roomCode });
         io.to(roomCode).emit("update ui", room)
     });
+    socket.on("user fold", async ({ roomCode }) => {
+
+    try {
+
+        const room = await AuctionRoom.findOne({ roomCode });
+
+        if (!room) return;
+
+        // Update everyone's UI
+        io.to(roomCode).emit("update ui", room);
+
+        const folds = room.onTable?.folds || [];
+
+        // Nobody has placed a bid
+        const noBidPlaced = !room.onTable?.highestBidder;
+
+        // Check whether every room member has folded
+        const everyoneFolded =
+            room.players.length > 0 &&
+            room.players.every(player =>
+                folds.some(fold => fold.username === player.username)
+            );
+
+        if (
+            room.onTable?.name &&
+            noBidPlaced &&
+            everyoneFolded
+        ) {
+            console.log(`Everyone folded in ${roomCode}. Ending lot.`);
+
+            // Force settlement without waiting for the timer
+            await handleBidEnded(roomCode, io, true);
+        }
+
+    } catch (error) {
+        console.error("Error handling player fold:", error);
+    }
+
+});
 
     
     socket.on("disconnect", () => onDisconnect(io, socket));
