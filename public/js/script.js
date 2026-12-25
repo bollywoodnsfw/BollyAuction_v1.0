@@ -29,6 +29,43 @@ let bidTimer;
 // let initialBidTime = 15;
 let timeRemaining;
 let currentRoom = null; // Stored and updated by renderUI
+let auctionMarkupRoomCode = null;
+let lastRevealedLotKey = null;
+
+
+//Musics
+const bgMusic = new Audio('/music/bg.mp3');
+bgMusic.loop = true;
+bgMusic.volume = 0.15;
+
+const timerMusic = new Audio('/music/timer.mp3');
+timerMusic.volume = 0.4;
+
+const bidMusic = new Audio('/music/bid.mp3');
+bidMusic.volume = 1;
+
+let musicEnabled = true;
+
+function toggleMusic() {
+    musicEnabled = !musicEnabled;
+
+    const musicOption = document.getElementById("music-toggle");
+    if (musicOption) {
+        musicOption.textContent = musicEnabled
+            ? "♫ Music: ON"
+            : "♫ Music: OFF";
+    }
+
+    if (!musicEnabled) {
+        [bgMusic, timerMusic, bidMusic].forEach(audio => {
+            audio.pause();
+            audio.currentTime = 0;
+        });
+    } else if (currentRoom?.status === "Playing") {
+        bgMusic.play().catch(err => console.log(err));
+    }
+}
+
 
 
 /* ============================================================
@@ -52,6 +89,7 @@ socket.on("update ui", (room) => {
     renderUI(room);
 
 });
+
 
 // Creator Sending Timmer Details
 socket.on("provide timer", () => {
@@ -87,9 +125,40 @@ socket.on("auction over", ({ room }) => {
 
 // Bid ended (server decides, creator triggers next bid)
 socket.on("bid ended", (room) => {
+
+    // Everyone sees the result of this lot
+    const completedLot = room.lotPool[room.details.bidsDone - 1];
+
+    showLotOutcome({
+        actressName: completedLot?.name,
+        players: room.players
+    });
+
+   // Only creator starts the next lot, after the animation
     if (room.creator.username === currentUser) {
-        console.log("Starting New Bid")
-        startNextBid(room.roomCode);
+        setTimeout(() => {
+            startNextBid(room.roomCode);
+        }, 1800);
+    }
+
+});
+
+// Single UI update event
+socket.on("bid placed", () => {
+    if (musicEnabled) {
+        timerMusic.pause();
+        timerMusic.currentTime = 0;
+    
+        bgMusic.volume = 0.10;
+    
+        bidMusic.pause();
+        bidMusic.currentTime = 0;
+    
+        bidMusic.play().catch(err => console.log(err));
+    
+        bidMusic.onended = () => {
+            if (musicEnabled) bgMusic.volume = 0.15;
+        };
     }
 });
 
@@ -98,74 +167,121 @@ socket.on("bid ended", (room) => {
 // Mobile Adjust FUNCTIONS
 // ----------------------------------------------------------------------
 
-
 function enforceLandscape() {
     const isAndroid = /Android/i.test(navigator.userAgent);
-    if (isAndroid) {
-        goFullscreen();
-    }
-    if (isAndroid && screen.orientation && screen.orientation.lock) {
-        screen.orientation.lock("landscape").catch((err) => {
-            console.warn("Orientation lock failed:", err);
+
+    if (!isAndroid) return;
+
+    let overlay = document.getElementById("landscape-overlay");
+
+    if (!overlay) {
+        overlay = document.createElement("div");
+        overlay.id = "landscape-overlay";
+
+        overlay.innerHTML = `
+            <div class="landscape-content">
+                <h2>📱 Please Rotate Your Device</h2>
+                <p>This game is best played in landscape mode.</p>
+
+                <button id="fullscreen-btn">
+                    Enter Full Screen
+                </button>
+            </div>
+        `;
+
+        Object.assign(overlay.style, {
+            position: "fixed",
+            inset: "0",
+            background: "rgba(0,0,0,0.95)",
+            color: "#fff",
+            zIndex: "999999",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            textAlign: "center",
+            padding: "20px"
         });
-    } else if (isAndroid) {
-        // Fallback: Show a message if in portrait
-        function checkOrientation() {
-            if (window.innerHeight > window.innerWidth) {
-                document.body.innerHTML = `
-            <div style="
-                display:flex;
-                align-items:center;
-                justify-content:center;
-                height:100vh;
-                width:100vw;
-                background:black;
-                color:white;
-                text-align:center;
-                padding:20px;
-            ">
-                <h2>Please rotate your device to landscape mode</h2>
-            </div>`;
-            } else {
-                location.reload(); // reload game once rotated
-            }
-        }
-        window.addEventListener("resize", checkOrientation);
-        checkOrientation();
+
+        document.body.appendChild(overlay);
+
+        document
+            .getElementById("fullscreen-btn")
+            .addEventListener("click", goFullscreen);
     }
 
+    function checkOrientation() {
+        const isPortrait =
+            window.innerHeight > window.innerWidth;
+
+        overlay.style.display =
+            isPortrait ? "flex" : "none";
+    }
+
+    window.addEventListener(
+        "resize",
+        checkOrientation
+    );
+
+    checkOrientation();
 }
 
+async function goFullscreen() {
 
-function goFullscreen() {
-    // Check if an element is already in fullscreen mode
-    if (document.fullscreenElement ||
+    // Already fullscreen?
+    if (
+        document.fullscreenElement ||
         document.mozFullScreenElement ||
         document.webkitFullscreenElement ||
-        document.msFullscreenElement) {
-
+        document.msFullscreenElement
+    ) {
         console.log("Screen is already in fullscreen mode.");
-        return; // Exit the function
+    } else {
+
+        const el = document.documentElement;
+
+        try {
+            if (el.requestFullscreen) {
+                await el.requestFullscreen();
+            } else if (el.mozRequestFullScreen) {
+                await el.mozRequestFullScreen();
+            } else if (el.webkitRequestFullscreen) {
+                await el.webkitRequestFullscreen();
+            } else if (el.msRequestFullscreen) {
+                await el.msRequestFullscreen();
+            }
+        } catch (err) {
+            console.warn("Fullscreen failed:", err);
+        }
     }
 
-    const el = document.documentElement;
+    // Mobile check
+    const isMobile =
+        /Android|iPhone|iPad|iPod|Mobile/i.test(
+            navigator.userAgent
+        );
 
-    // Request fullscreen using the appropriate vendor-prefixed method
-    if (el.requestFullscreen) {
-        el.requestFullscreen();
-    } else if (el.mozRequestFullScreen) {
-        // Firefox
-        el.mozRequestFullScreen();
-    } else if (el.webkitRequestFullscreen) {
-        // Chrome, Safari, Opera
-        el.webkitRequestFullscreen();
-    } else if (el.msRequestFullscreen) {
-        // IE/Edge
-        el.msRequestFullscreen();
+    if (!isMobile) return;
+
+    // If currently portrait, try to lock landscape
+    const isPortrait =
+        window.innerHeight > window.innerWidth;
+
+    if (
+        isPortrait &&
+        screen.orientation &&
+        screen.orientation.lock
+    ) {
+        try {
+            await screen.orientation.lock("landscape");
+            console.log("Orientation locked to landscape");
+        } catch (err) {
+            console.warn(
+                "Orientation lock failed:",
+                err
+            );
+        }
     }
 }
-
-
 
 
 // ----------------------------------------------------------------------
@@ -195,11 +311,19 @@ function updateTimerDisplay() {
     const timerContainer = document.querySelector(".timer");
     if (timerElement) {
         timerElement.textContent = `${timeRemaining}s`;
+
         if (timeRemaining <= 10) {
             timerElement.style.color = '#ff5252';
             if (timerContainer) timerContainer.classList.add('warning');
             if (timeRemaining <= 0) {
                 timerElement.textContent = `Ended`;
+            }
+            if (timeRemaining < 5 && musicEnabled) {
+                timerMusic.play().catch(err => {
+                    console.log(err);
+                });
+                bgMusic.volume = 0.05;
+
             }
         }
         else {
@@ -226,6 +350,9 @@ function stopCountdown() {
 
 // Function called when the timer runs out
 function bidTimeOver() {
+    timerMusic.pause();
+    timerMusic.currentTime = 0;
+    bgMusic.volume = 0.15;
     // Access roomCode from the global currentRoom object
     if (currentRoom && currentRoom.creator.username === currentUser) {
         console.log("Timer over. Creator emitting 'end the bid'.");
@@ -248,14 +375,26 @@ async function checkAndRejoinRoom() {
             let roomCode = data.room.roomCode
             socket.emit("join auction room", { roomCode, username: currentUser });
             renderUI(data.room)
+
         }
     } catch (err) {
         console.error("Error during room check:", err);
     }
 }
 
+
+
 function renderUI(room) {
     currentRoom = room; // Update the global room state
+
+    if (musicEnabled && room.status === "Playing" && bgMusic.paused) {
+        bgMusic.play().catch(err => {
+            console.log(err);
+        });
+    }
+    if (room.status === "Playing") {
+        enforceLandscape()
+    }
 
     // --- Lot UI ---
     if (room.status == "Playing" || (room.onTable && room.onTable.name)) {
@@ -266,39 +405,170 @@ function renderUI(room) {
         }
 
         auctionTableDiv.style.display = 'flex';
-        switchToAuctionUI();
-        //enforceLandscape()
+
+// Generate auction markup only once per room
+if (
+    auctionMarkupRoomCode !== room.roomCode ||
+    !document.getElementById("lotImage")
+) {
+    switchToAuctionUI();
+    auctionMarkupRoomCode = room.roomCode;
+}
+
+// Identify whether this is a new actress lot
+const lotRevealKey =
+    `${room.roomCode}:${room.details?.bidsDone ?? 0}:${room.onTable.name}`;
+
+const isNewLot = lotRevealKey !== lastRevealedLotKey;
+
+if (isNewLot) {
+    lastRevealedLotKey = lotRevealKey;
+}
+        enforceLandscape()
 
 
         document.querySelectorAll(".lotName").forEach(element => {
+
             let index = room.details.bidsDone + 1;
             let total = room.lotPool.length;
-            element.textContent = room.onTable.name + " (" + index + "/" + total + ")";
+        
+            element.textContent =
+                room.onTable.name + " (" + index + "/" + total + ")";
+        
+            if (isNewLot) {
+        
+                element.classList.remove("lot-title-reveal");
+        
+                void element.offsetWidth;
+        
+                element.classList.add("lot-title-reveal");
+            }
         });
 
         document.getElementById("lotBasePrice").textContent = ` (Base : $${room.onTable.price})`;
-        let Img = document.getElementById("lotImage");
-        Img.src = room.onTable.image;
-        const newImg = Img.cloneNode(true);
+
+        const currentBid = room.onTable.currentBid || 0;
+        const basePrice = room.onTable.price;
+        // Derive star tier from base price
+// Your existing lot generation uses actress.star * 5
+
+const starTier = Math.max(
+    1,
+    Math.min(5, Math.round(basePrice / 5))
+);
+
+const starRating = document.getElementById("lotStarRating");
+
+starRating.innerHTML = Array.from(
+    { length: 5 },
+    (_, i) => `
+        <span class="${i < starTier ? "active" : ""}">★</span>
+    `
+).join("");
+
+starRating.setAttribute(
+    "aria-label",
+    `${starTier} out of 5 stars`
+);
+        let imageUrl = room.onTable.image;
+        const media = room.onTable.media || [];
+
+        // Unlock next media every 4x base price
+        const unlockedIndex = Math.min(
+            Math.floor(currentBid / (basePrice * 4)) - 1,
+            media.length - 1
+        );
+        console.log(unlockedIndex)
+
+        // Use unlocked media if available
+        if (unlockedIndex >= 0) {
+            imageUrl = media[unlockedIndex].link;
+        }
+
+      
+        const Img = document.getElementById("lotImage");
+const revealPanel = document.getElementById("lotReveal");
+
+const imageChanged = Img.dataset.imageUrl !== imageUrl;
+
+if (imageChanged) {
+
+    Img.dataset.imageUrl = imageUrl;
+    Img.src = imageUrl;
+
+    // Small transition when additional media unlocks
+    if (!isNewLot) {
+
+        Img.classList.remove("media-unlock");
+
+        void Img.offsetWidth;
+
+        Img.classList.add("media-unlock");
+    }
+}
+
+const newImg = Img.cloneNode(true);
         Img.parentNode.replaceChild(newImg, Img);
+
+// Preserve your existing image viewer behavior
+Img.onclick = () => openFullscreenMedia(room.onTable.image);
+
+
+// Run cinematic reveal only for a new lot
+if (isNewLot) {
+
+    revealPanel.classList.remove("is-revealing");
+
+    void revealPanel.offsetWidth;
+
+    revealPanel.classList.add("is-revealing");
+
+    // Remove animation state after spotlight finishes
+    revealPanel.addEventListener("animationend", function finishReveal(e) {
+
+        if (e.animationName === "spotlightSweep") {
+
+            revealPanel.classList.remove("is-revealing");
+
+            revealPanel.removeEventListener(
+                "animationend",
+                finishReveal
+            );
+        }
+
+    });
+
+    // Reveal base-price and current-bid panel
+    const details = document.querySelector(".lot-details");
+
+    details.classList.remove("lot-details-reveal");
+
+    void details.offsetWidth;
+
+    details.classList.add("lot-details-reveal");
+}
+
+        
         newImg.addEventListener("click", () => openFullscreenMedia(room.onTable.image));
         document.getElementById("currentBid").textContent = `Current Bid: $${room.onTable.currentBid || 0}`;
         document.getElementById("highestBidder").textContent = `Bidder: ${room.onTable.highestBidder || "None"}`;
 
         const playersGrid = document.getElementById("playersGrid");
         playersGrid.innerHTML = room.players.map((p, index) => {
-            const actressListHTML = p.purchases.length
-                ? p.purchases
-                    .map(
-                        (item) =>
-                            `<span class="popup-item"><strong>${item.name} </strong> $${item.priceAt}</span>`
-                    )
-                    .join("")
-                : `<span class="popup-item" style="font-style: italic;">No actresses owned.</span>`;
+            const actressListHTML = p.purchases.length ? p.purchases.map((item) =>
+                `<span class="popup-item"><strong>${item.name} </strong> $${item.priceAt}</span>`).join("") :
+                `<span class="popup-item" style="font-style: italic;">No actresses owned.</span>`;
 
             return `
-                       <div class="player-card ${p.username === room.onTable.highestBidder ? "highlight" : ""}">
-                           <strong>${p.name.split(" ")[0]}</strong>
+                       <div class="player-card ${p.username === room.onTable.highestBidder ? "highlight" : ""}${room.onTable?.folds?.some(f => f.username === p.username) ? "dull" : ""}"style="position:relative">
+                           <strong style="display: flex; width: 100%; justify-content: center; gap: 8px; align-items: flex-end;">
+                           ${p.name.split(" ")[0]} ${room.onTable?.folds?.some(f => f.username === p.username) ? `<p id="folded-player">🏳️</p>` : ""}
+                           ${p.username == room.creator.username ?
+                    `<img src="/images/auctioneer.svg" alt="" width="44px" id="actn-svg" style="position: absolute;top: 0px;right: 0px;">
+                            </img>`: ""}
+                            <div class="tooltip">Auctioneer</div>
+                            <div class="tooltip2">Folded</div>
+                           </strong>
                            <p>@${p.username}</p>
                            <p>Money: $${p.money}</p>
                            <p>
@@ -321,29 +591,60 @@ function renderUI(room) {
             bidInput.value = room.onTable.currentBid + 5;
         }
 
-        // --- Bidding Button Event ---
+        // --- Bid Button Event ---
         const bidBtn = document.getElementById("submitBidBtn");
-        // Use remove/add or cloning to prevent duplicate listeners
         const newBidBtn = bidBtn.cloneNode(true);
         bidBtn.parentNode.replaceChild(newBidBtn, bidBtn);
         newBidBtn.addEventListener("click", () => PlaceBid(room.roomCode));
 
-        const currentPlayer = room.players.find(p => p.username === currentUser);
-        const purchaseLimit = room.rules?.actressPurchaseLimit ?? 0;
-        console.log("Purchase Limit:" + purchaseLimit)
-        const purchasedCount = currentPlayer.purchases?.length || 0;
-        console.log("Purchased COunt :" + purchasedCount)
+        // --- Fold Button Event ---
+        const foldBtn = document.getElementById("foldBidBtn");
+        const newFoldBtn = foldBtn.cloneNode(true);
+        foldBtn.parentNode.replaceChild(newFoldBtn, foldBtn);
+        // Reset previous lot's button state
+newBidBtn.style.display = "";
+newBidBtn.disabled = false;
+        newFoldBtn.addEventListener("click", () => FoldFromBid());
 
-        if (purchaseLimit > 0 && purchasedCount >= purchaseLimit) {
-            console.log("Inside")
-            const bidButton = document.getElementById("submitBidBtn");
-            bidButton.disabled = true; // Disable immediately
-            bidButton.textContent = "Limit Reached";
+        const hasFolded = room.onTable?.folds?.some(
+            fold => fold.username === currentUser
+        );
+
+        const isHighestBidder =
+            room.onTable?.highestBidder === currentUser;
+
+        const currentPlayer = room.players.find(
+            p => p.username === currentUser
+        );
+
+        const purchaseLimit = room.rules?.actressPurchaseLimit ?? 0;
+        const purchasedCount = currentPlayer?.purchases?.length || 0;
+
+        // --- Bid Button State ---
+        if (hasFolded) {
+            newBidBtn.disabled = true;
+            newBidBtn.style.display = "none";
+        }
+        else if (purchaseLimit > 0 && purchasedCount >= purchaseLimit) {
+            newBidBtn.disabled = true;
+            newBidBtn.textContent = "Limit Reached";
         }
         else {
-            const bidButton = document.getElementById("submitBidBtn");
-            bidButton.disabled = false;
-            bidButton.textContent = "Place Bid";
+            newBidBtn.disabled = false;
+            newBidBtn.innerHTML = `<img src="/images/hammer.svg" width="22px"> Bid`;
+        }
+
+        // --- Fold Button State ---
+        if (hasFolded) {
+            newFoldBtn.disabled = true;
+            newFoldBtn.textContent = "🏳️ Folded";
+        }
+        else if (isHighestBidder) {
+            newFoldBtn.disabled = true;
+        }
+        else {
+            newFoldBtn.disabled = false;
+            newFoldBtn.textContent = "🏳️ Fold";
         }
 
 
@@ -368,7 +669,7 @@ function renderUI(room) {
         exitRoomBtn.style.display = isCreator ? 'none' : 'block';
 
         // 🟡 Populate Room Details
-        const roomType=room.rules?.roomType??"Private";
+        const roomType = room.rules?.roomType ?? "Private";
         const moneyPerUser = room.rules?.moneyPerUser ?? 500;
         const bidTime = room.rules?.bidTime ?? 15;
         const actressMultiplier = room.rules?.actressMultiplier ?? 10;
@@ -447,9 +748,31 @@ function switchToAuctionUI() {
      <h2 class="lotName">Waiting for lot...</h2>
 
 </div>
-<div class="lot-image-container">
-  <img id="lotImage" src="" alt="Auction Item" />
+
+<div class="lot-image-container" id="lotReveal">
+
+    <img id="lotImage" src="" alt="Auction Item" />
+
+    <!-- Image darkening / cinematic overlay -->
+    <div class="lot-image-vignette"></div>
+
+    <!-- Animated spotlight -->
+    <div class="lot-spotlight"></div>
+
+    <!-- Top image information -->
+    <div class="lot-reveal-topline">
+        <span class="lot-reveal-label">NOW ON THE BLOCK</span>
+
+        <div id="lotStarRating" class="lot-star-rating"></div>
+    </div>
+    <div id="lot-outcome" class="lot-outcome">
+    <div class="outcome-hammer">🔨</div>
+    <div class="outcome-label"></div>
 </div>
+
+</div>
+
+
 <div class="lot-details">
     <p> <span id="currentBid">Current Bid: - </span> 
   <span id="lotBasePrice"></span></p>
@@ -461,14 +784,21 @@ function switchToAuctionUI() {
 <!-- RIGHT SIDE: Players + Bid Controls -->
 
 <div class="players-panel">
-<img src="/images/setting.svg" alt="" id="setting-icon" onclick="ShowSettings()" >
+<img src="/images/setting.svg" alt="" id="setting-icon" style="z-index:100;" onclick="ShowSettings()" >
 <div id="setting-options" class="hidden" >
     <div class="options-menu">
+    <div style="padding-left: 8px; padding-top: 3px; padding-bottom: 4px; border-bottom: 1px solid white;">Settings</div>
         <ul class="options-list">
             <li class="options-list-items" onclick="ActressListToggle()" >Actress List</li>
             ${currentRoom.creator.username == currentUser ?
             `<li class="options-list-items" onclick="DeleteRoom()" >Delete Room</li>`
             : `<li class="options-list-items" onclick="ExitRoom()" >Exit Room</li>`}
+            <li
+    id="music-toggle"
+    class="options-list-items"
+    onclick="toggleMusic()">
+    ♫ Music: ON
+</li>
             <li class="options-list-items" onclick="enforceLandscape()" >Full Screen</li>
             
             </ul>
@@ -479,9 +809,10 @@ function switchToAuctionUI() {
 <div class="players-grid" id="playersGrid"></div>
 
 <div class="bid-controls">
-  <div style="width:70%;display:flex;justify-content:space-between;" >
+  <div style="width:72%;display:flex;gap:4px" >
     <input type="number" id="nextBidAmount" placeholder="Enter your bid"/>
-  <button id="submitBidBtn">Place Bid</button>
+  <button id="submitBidBtn"><img src="/images/hammer.svg" width="22px"  ></img> Bid</button>
+   <button id="foldBidBtn">🏳️ Fold</button>
   </div>
   <div class="bid-info">
     <span id="bidTimer">Time Left&nbsp;:&nbsp;<span id="bidTimerDisplay">${currentRoom.rules.bidTime}s</span></span>
@@ -498,6 +829,7 @@ function switchToAuctionUI() {
 `;
 }
 
+
 function renderEndScreen(room) {
     if (!endScreenDiv) return;
 
@@ -506,125 +838,404 @@ function renderEndScreen(room) {
     auctionTableDiv.style.display = "none";
     endScreenDiv.style.display = "block";
 
-    // 1. Calculate Score and Rank
-    const rankedPlayers = room.players.map(player => {
-        const totalScore = player.purchases.reduce((sum, item) => sum + (item.basePrice / 5), 0);
-        const totalSpent = player.purchases.reduce((sum, item) => sum + item.priceAt, 0);
+    endScreenDiv.classList.add("results-screen");
+
+    // Helpers
+    const escapeHTML = (value) => String(value ?? "").replace(
+        /[&<>"']/g,
+        char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[char]
+    );
+
+    const cash = value =>
+        "$" + (Number(value) || 0).toLocaleString();
+
+    // Calculate scores and player statistics
+    const rankedPlayers = (room.players || []).map(player => {
+
+        const purchases = player.purchases || [];
+
+        const totalScore = purchases.reduce(
+            (sum, item) => sum + (Number(item.basePrice) || 0) / 5,
+            0
+        );
+
+        const totalSpent = purchases.reduce(
+            (sum, item) => sum + (Number(item.priceAt) || 0),
+            0
+        );
 
         return {
             name: player.name,
-            purchases: player.purchases,
-            moneyRemaining: player.money,
+            username: player.username,
+            purchases,
+            purchaseCount: purchases.length,
+            moneyRemaining: Number(player.money) || 0,
             totalScore: Math.round(totalScore),
-            totalSpent: totalSpent
+            totalSpent
         };
+
     }).sort((a, b) => b.totalScore - a.totalScore);
 
-    // 2. Generate HTML Structure
-    let rankHTML = `
-<h2 style="text-align: center; margin-bottom: 20px;">Final Auction Results</h2>
-<div class="ranking-list">
-`;
+    const winner = rankedPlayers[0];
+    const topScore = winner?.totalScore || 0;
 
-    rankedPlayers.forEach((player, index) => {
+    // Overall auction statistics
+    const totalPlayers = rankedPlayers.length;
+
+    const soldCount = rankedPlayers.reduce(
+        (sum, player) => sum + player.purchaseCount,
+        0
+    );
+
+    const totalLots = Number(room.lotPool?.length) || soldCount;
+    const unsoldCount = Math.max(totalLots - soldCount, 0);
+
+    const totalSpent = rankedPlayers.reduce(
+        (sum, player) => sum + player.totalSpent,
+        0
+    );
+
+    // Champion section
+    const winnerHTML = winner ? `
+        <section class="champion-card">
+
+            <div class="champion-glow"></div>
+
+            <div class="champion-content">
+
+                <div class="champion-crown">♛</div>
+
+                <span class="champion-label">
+                    AUCTION CHAMPION
+                </span>
+
+                <h2>${escapeHTML(winner.name)}</h2>
+
+                <span class="champion-username">
+                    @${escapeHTML(winner.username)}
+                </span>
+
+                <div class="champion-score">
+                    <strong>${winner.totalScore}</strong>
+                    <span>TOTAL SCORE</span>
+                </div>
+
+                <div class="champion-stats">
+
+                    <div>
+                        <strong>${winner.purchaseCount}</strong>
+                        <span>Actresses Won</span>
+                    </div>
+
+                    <div>
+                        <strong>${cash(winner.totalSpent)}</strong>
+                        <span>Total Spent</span>
+                    </div>
+
+                    <div>
+                        <strong>${cash(winner.moneyRemaining)}</strong>
+                        <span>Money Left</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+    ` : `
+        <section class="champion-card">
+            <div class="champion-content">
+                <h2>No results available</h2>
+            </div>
+        </section>
+    `;
+
+    // Runner-up podium
+    const runnerUpHTML = rankedPlayers.slice(1, 3).map((player, index) => {
+
+        const rank = index + 2;
+
+        return `
+            <div class="runner-card runner-${rank}">
+
+                <div class="runner-rank">
+                    ${rank === 2 ? "🥈" : "🥉"} PLACE
+                </div>
+
+                <h3>${escapeHTML(player.name)}</h3>
+
+                <span class="runner-score">
+                    ${player.totalScore} Points
+                </span>
+
+                <div class="runner-stats">
+                    <span>${player.purchaseCount} Actresses</span>
+                    <span>${cash(player.moneyRemaining)} Left</span>
+                </div>
+
+            </div>
+        `;
+
+    }).join("");
+
+    // Full leaderboard and individual collections
+    const leaderboardHTML = rankedPlayers.map((player, index) => {
+
         const rank = index + 1;
-        const purchaseCount = player.purchases.length;
-        const playerId = player.name.replace(/\s/g, '-') + '-' + rank;
+        const scoreWidth = topScore > 0
+            ? (player.totalScore / topScore) * 100
+            : 0;
 
-        const purchaseDetailsHTML = player.purchases.map(item => `
-    <div class="purchase-item">
-        <p><strong>${item.name}</strong> - Purchased at: $${item.priceAt}</p>
-    </div>
-`).join('');
+        const purchaseHTML = player.purchases.length
 
-        rankHTML += `
-    <div class="player-rank-item" data-rank="${rank}">
-        <div class="rank-header">
-            <span class="rank-number">#${rank}</span>
-            <span class="player-name">${player.name}</span>
-            <span class="player-stats">
-                Score: <strong>${player.totalScore}</strong> | 
-                Spent: $${player.totalSpent} | 
-                Remaining: $${player.moneyRemaining}
-            </span>
-            <button class="toggle-details" data-target="details-${playerId}" ${purchaseCount === 0 ? 'disabled' : ''}>
-                ${purchaseCount > 0 ? 'Show Purchases (' + purchaseCount + ')' : 'No Purchases'}
+            ? player.purchases.map(item => {
+
+                const name = escapeHTML(item.name);
+                const image = item.image
+                    ? escapeHTML(item.image)
+                    : "";
+
+                return `
+                    <div class="result-actress-card">
+
+                        <div class="result-actress-image">
+
+                            ${image
+                                ? `<img src="${image}" alt="${name}" loading="lazy">`
+                                : `<div class="result-no-image">★</div>`
+                            }
+
+                        </div>
+
+                        <div class="result-actress-info">
+
+                            <strong>${name}</strong>
+
+                            <span>
+                                Base: ${cash(item.basePrice)}
+                            </span>
+
+                            <span class="purchase-price">
+                                Paid: ${cash(item.priceAt)}
+                            </span>
+
+                        </div>
+
+                    </div>
+                `;
+
+            }).join("")
+
+            : `
+                <div class="empty-collection">
+                    No actresses acquired in this auction.
+                </div>
+            `;
+
+        return `
+            <article class="results-player-card rank-${rank}">
+
+                <div class="results-player-header">
+
+                    <div class="results-rank-number">
+                        ${rank === 1 ? "♛" : "#" + rank}
+                    </div>
+
+                    <div class="results-player-identity">
+                        <strong>${escapeHTML(player.name)}</strong>
+                        <span>@${escapeHTML(player.username)}</span>
+                    </div>
+
+                    <div class="results-score">
+                        <strong>${player.totalScore}</strong>
+                        <span>POINTS</span>
+                    </div>
+
+                </div>
+
+                <div class="results-score-track">
+                    <span style="width: ${scoreWidth}%"></span>
+                </div>
+
+                <div class="results-player-stats">
+
+                    <div>
+                        <strong>${player.purchaseCount}</strong>
+                        <span>Acquired</span>
+                    </div>
+
+                    <div>
+                        <strong>${cash(player.totalSpent)}</strong>
+                        <span>Spent</span>
+                    </div>
+
+                    <div>
+                        <strong>${cash(player.moneyRemaining)}</strong>
+                        <span>Remaining</span>
+                    </div>
+
+                </div>
+
+                <details class="portfolio-details">
+
+                    <summary>
+                        <span>VIEW COLLECTION</span>
+                        <span>${player.purchaseCount} ACTRESSES ▼</span>
+                    </summary>
+
+                    <div class="result-collection-grid">
+                        ${purchaseHTML}
+                    </div>
+
+                </details>
+
+            </article>
+        `;
+
+    }).join("");
+
+    // Assemble final board
+    endScreenDiv.innerHTML = `
+
+        <header class="results-heading">
+
+            <h1>Auction Night</h1>
+
+            <p>THE FINAL RESULTS</p>
+
+            <div class="results-heading-line"></div>
+
+        </header>
+
+        ${winnerHTML}
+
+        ${runnerUpHTML ? `
+            <section class="runner-up-section">
+                ${runnerUpHTML}
+            </section>
+        ` : ""}
+
+        <section class="auction-statistics">
+
+            <div class="auction-stat-card">
+                <span>PLAYERS</span>
+                <strong>${totalPlayers}</strong>
+            </div>
+
+            <div class="auction-stat-card">
+                <span>ACTRESSES SOLD</span>
+                <strong>${soldCount}</strong>
+            </div>
+
+            <div class="auction-stat-card">
+                <span>UNSOLD LOTS</span>
+                <strong>${unsoldCount}</strong>
+            </div>
+
+            <div class="auction-stat-card">
+                <span>TOTAL SPENT</span>
+                <strong>${cash(totalSpent)}</strong>
+            </div>
+
+        </section>
+
+        <section class="results-leaderboard">
+
+            <div class="results-section-heading">
+
+                <div>
+                    <span>THE FINAL STANDINGS</span>
+                    <h2>Leaderboard</h2>
+                </div>
+
+                <span class="results-player-count">
+                    ${totalPlayers} PLAYERS
+                </span>
+
+            </div>
+
+            <div class="results-player-list">
+                ${leaderboardHTML}
+            </div>
+
+        </section>
+
+        <footer class="results-actions">
+
+            <div>
+                AUCTION NIGHT · FINAL SCOREBOARD
+            </div>
+
+            <button
+                id="deleteRoomBtn2"
+                class="results-delete-btn"
+                onclick="DeleteRoom()">
+                Delete Room
             </button>
-        </div>
-        <div id="details-${playerId}" class="purchase-details-content">
-            ${purchaseDetailsHTML || '<p style="padding-left: 20px; font-style: italic;">No items purchased.</p>'}
-        </div>
-    </div>
-`;
-    });
 
-    // Add the action buttons at the end
-    rankHTML += `
-</div>
-<div style="text-align: center; margin-top: 30px;">
-    <button id="deleteRoomBtn2" class="btn-secondary" onclick="DeleteRoom()">Delete Room</button>
-    <button id="exitRoomBtn2" class="btn-secondary" onclick="ExitRoom()">Exit Room</button>
-</div>
-`;
+            <button
+                id="exitRoomBtn2"
+                class="results-exit-btn"
+                onclick="ExitRoom()">
+                Exit Room
+            </button>
 
+        </footer>
 
+    `;
 
-    endScreenDiv.innerHTML = rankHTML;
+    // Preserve creator / participant actions
+    const isCreator =
+        room.creator.username === currentUser;
 
-    // 3. Attach Dropdown Event Listeners
-    endScreenDiv.querySelectorAll('.toggle-details').forEach(button => {
-        const targetId = button.getAttribute('data-target');
-        const contentDiv = document.getElementById(targetId);
+    const deleteButton =
+        endScreenDiv.querySelector("#deleteRoomBtn2");
 
-        if (contentDiv) {
-            contentDiv.style.display = 'none';
-            button.addEventListener('click', () => {
-                const purchaseCount = contentDiv.querySelectorAll('.purchase-item').length;
-                if (contentDiv.style.display === 'none') {
-                    contentDiv.style.display = 'block';
-                    button.textContent = 'Hide Purchases';
-                } else {
-                    contentDiv.style.display = 'none';
-                    button.textContent = 'Show Purchases (' + purchaseCount + ')';
-                }
-            });
-        }
-    });
+    const exitButton =
+        endScreenDiv.querySelector("#exitRoomBtn2");
 
-    let isCreator = room.creator.username === currentUser;
+    deleteButton.style.display =
+        isCreator ? "inline-flex" : "none";
 
-    deleteRoomBtn2.style.display = isCreator ? 'block' : 'none';
-    exitRoomBtn2.style.display = isCreator ? 'none' : 'block';
+    exitButton.style.display =
+        isCreator ? "none" : "inline-flex";
 }
+
 
 function updateActressList(lotPool = []) {
-const actressList = document.getElementById("actress-list");
-if (!actressList) return console.error("❌ actress-list element not found");
+    const actressList = document.getElementById("actress-list");
+    if (!actressList) return console.error("❌ actress-list element not found");
 
-// Clear existing content before re-render
-actressList.innerHTML = "";
+    // Clear existing content before re-render
+    actressList.innerHTML = "";
 
-// If no actresses left
-if (!lotPool.length) {
-actressList.innerHTML = `<p class="text-gray-500 italic">No actresses remaining.</p>`;
-return;
-}
-
-// Build each actress card with status check
-lotPool.forEach((lot, index) => {
-let statusText = "Unsold";
-
-// 🔍 Check if any player purchased this actress
-for (const player of currentRoom.players) {
-    const found = player.purchases.find(p => p.name === lot.name);
-    if (found) {
-        statusText = `Sold to @${player.username}`;
-        break;
+    // If no actresses left
+    if (!lotPool.length) {
+        actressList.innerHTML = `<p class="text-gray-500 italic">No actresses remaining.</p>`;
+        return;
     }
-}
 
-// Append the actress card
-actressList.innerHTML += `
+    // Build each actress card with status check
+    lotPool.forEach((lot, index) => {
+        let statusText = "Unsold";
+
+        // 🔍 Check if any player purchased this actress
+        for (const player of currentRoom.players) {
+            const found = player.purchases.find(p => p.name === lot.name);
+            if (found) {
+                statusText = `Sold to @${player.username}`;
+                break;
+            }
+        }
+
+        // Append the actress card
+        actressList.innerHTML += `
     <div class="actress-card">
         <img src="${lot.image}" alt="${lot.name}" class="actress-image" />
         <div class="actress-info">
@@ -636,11 +1247,8 @@ actressList.innerHTML += `
         </div>
     </div>
 `;
-});
+    });
 }
-
-
-
 
 
 function showToast(message, color = "#ffcc00") {
@@ -657,6 +1265,37 @@ function showToast(message, color = "#ffcc00") {
     }, 3000);
 }
 
+let lotOutcomeTimeout;
+
+function showLotOutcome({ actressName, players }) {
+    const outcome = document.getElementById("lot-outcome");
+    if (!outcome || !actressName) return;
+
+    let winner = null;
+
+    for (const player of players || []) {
+        if ((player.purchases || []).some(p => p.name === actressName)) {
+            winner = player.username;
+            break;
+        }
+    }
+
+    const sold = Boolean(winner);
+
+    outcome.className = `lot-outcome ${sold ? "sold" : "unsold"}`;
+
+    outcome.querySelector(".outcome-label").innerHTML =
+        sold ? `SOLD <br> @${winner}` : "UNSOLD";
+
+    void outcome.offsetWidth;
+    outcome.classList.add("show");
+
+    clearTimeout(lotOutcomeTimeout);
+
+    lotOutcomeTimeout = setTimeout(() => {
+        outcome.classList.remove("show");
+    }, 1700);
+}
 
 
 async function startNextBid(roomCode) {
@@ -738,6 +1377,38 @@ async function PlaceBid(roomCode) {
     }
 }
 
+async function FoldFromBid() {
+
+    try {
+        const bidButton = document.getElementById("submitBidBtn");
+        bidButton.disabled = true; // Disable immediately
+
+        const response = await fetch("/games/auction/fold", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ roomCode: currentRoom.roomCode, username: currentUser })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message);
+        }
+
+        socket.emit("user fold", { roomCode: currentRoom.roomCode });
+
+        document.getElementById("foldBidBtn").disabled = true;
+        document.getElementById("foldBidBtn").textContent = "🏳️ Folded";
+
+    } catch (error) {
+
+        console.error(error);
+        alert(error.message);
+
+    }
+
+}
+
 
 async function DeleteRoom() {
     if (currentRoom.creator.username != currentUser) return;
@@ -793,6 +1464,8 @@ function ActressListToggle() {
     }
 }
 
+
+
 async function checkTimer() {
 
     if (currentRoom.creator.username == currentUser) {
@@ -818,7 +1491,7 @@ async function EditRoomDetail() {
     modal.style.display = 'flex';
 
     // Prefill form with current values
-    const curretRoomType=document.getElementById('RoomType').textContent;
+    const curretRoomType = document.getElementById('RoomType').textContent;
     const currentMoney = document.getElementById('moneyPerUser').textContent;
     const currentBidTime = document.getElementById('bidTime').textContent.replace(' sec', '');
     const currentMultiplier = document.getElementById('actressMultiplier').textContent;
@@ -827,7 +1500,7 @@ async function EditRoomDetail() {
         currentLimit = 0; // Default to max if no limit, adjust as needed
     }
 
-    document.getElementById("newRoomType").value=curretRoomType;
+    document.getElementById("newRoomType").value = curretRoomType;
     document.getElementById('newmoneyPerUser').value = currentMoney;
     document.getElementById('newbidTime').value = currentBidTime;
     document.getElementById('newactressMultiplier').value = currentMultiplier;
@@ -838,7 +1511,7 @@ async function EditRoomDetail() {
 document.getElementById('editRoomForm').addEventListener('submit', async function (event) {
     event.preventDefault();
 
-    const roomType=document.getElementById("newRoomType").value;
+    const roomType = document.getElementById("newRoomType").value;
     const moneyPerUser = parseInt(document.getElementById('newmoneyPerUser').value);
     const bidTime = parseInt(document.getElementById('newbidTime').value);
     const actressMultiplier = parseInt(document.getElementById('newactressMultiplier').value);
@@ -882,22 +1555,22 @@ document.getElementById('editRoomForm').addEventListener('submit', async functio
 });
 
 async function LoadPublicRooms() {
-const container = document.getElementById("public-rooms");
-container.innerHTML = "";
+    const container = document.getElementById("public-rooms");
+    container.innerHTML = "";
 
-try {
-const res = await fetch("/games/auction/load-public/rooms");
-const data = await res.json();
+    try {
+        const res = await fetch("/games/auction/load-public/rooms");
+        const data = await res.json();
 
-if (!data.rooms || data.rooms.length === 0) {
-    container.innerHTML = "<p>No public rooms available</p>";
-    return;
-}
+        if (!data.rooms || data.rooms.length === 0) {
+            container.innerHTML = "<p>No public rooms available</p>";
+            return;
+        }
 
-data.rooms.forEach(room => {
-    const roomCard = document.createElement("div");
-    roomCard.className = "room-card";
-    roomCard.innerHTML = `
+        data.rooms.forEach(room => {
+            const roomCard = document.createElement("div");
+            roomCard.className = "room-card";
+            roomCard.innerHTML = `
 <div class="room-info">
 <span><strong>Code:</strong> ${room.roomCode}</span>
 <span><strong>Creator:</strong> ${room.creator}</span>
@@ -906,35 +1579,35 @@ data.rooms.forEach(room => {
 <button class="join-room-btn">Join</button>
 `;
 
-    roomCard.querySelector(".join-room-btn")
-        .addEventListener("click", () => joinRoom(room.roomCode));
+            roomCard.querySelector(".join-room-btn")
+                .addEventListener("click", () => joinRoom(room.roomCode));
 
-    container.appendChild(roomCard);
-});
+            container.appendChild(roomCard);
+        });
 
-} catch (err) {
-console.error("Failed to load rooms:", err);
-container.innerHTML = "<p>Error loading rooms</p>";
-}
+    } catch (err) {
+        console.error("Failed to load rooms:", err);
+        container.innerHTML = "<p>Error loading rooms</p>";
+    }
 }
 
 async function joinRoom(roomCode) {
-const res = await fetch(`/games/auction/join-room`, {
-method: "POST",
-headers: { "Content-Type": "application/json" },
-body: JSON.stringify({ roomCode }),
-});
+    const res = await fetch(`/games/auction/join-room`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ roomCode }),
+    });
 
-const data = await res.json();
+    const data = await res.json();
 
-if (data.success) {
-socket.emit("join auction room", {
-    roomCode,
-    username: currentUser
-});
-} else {
-alert(data.error);
-}
+    if (data.success) {
+        socket.emit("join auction room", {
+            roomCode,
+            username: currentUser
+        });
+    } else {
+        alert(data.error);
+    }
 }
 
 
@@ -947,8 +1620,8 @@ alert(data.error);
   ============================================================ */
 
 document.addEventListener("DOMContentLoaded", () => {
-    if(currentUser!=null)
-    checkAndRejoinRoom()
+    if (currentUser != null)
+        checkAndRejoinRoom()
 })
 
 
@@ -977,8 +1650,8 @@ if (createBtn) {
 }
 
 joinBtn.addEventListener("click", () => {
-joinForm.style.display = "flex";
-LoadPublicRooms();
+    joinForm.style.display = "flex";
+    LoadPublicRooms();
 });
 
 
@@ -1023,21 +1696,21 @@ startGameBtn.addEventListener("click", async () => {
     }
 });
 //Further More Function
-function HomePlay(){
+function HomePlay() {
     //enforceLandscape()
-    if(document.getElementById('home-options-btn').style.display!="none"){
-        document.getElementById('home-options-btn').style.display="none"
-        document.getElementById('home-room-btn').style.display="block"
+    if (document.getElementById('home-options-btn').style.display != "none") {
+        document.getElementById('home-options-btn').style.display = "none"
+        document.getElementById('home-room-btn').style.display = "block"
     }
 }
 
-function HomeHTP(){
+function HomeHTP() {
     //enforceLandscape()
-    if(document.getElementById('how-to-play').style.display=="none"){
-        document.getElementById('how-to-play').style.display="block"
+    if (document.getElementById('how-to-play').style.display == "none") {
+        document.getElementById('how-to-play').style.display = "block"
     }
-    else{
-        document.getElementById('how-to-play').style.display="none"
+    else {
+        document.getElementById('how-to-play').style.display = "none"
 
     }
 
