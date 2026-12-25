@@ -298,6 +298,290 @@ AUCTION LAYOUT
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
 }
 
+/* =====================================================
+   CINEMATIC ACTRESS REVEAL
+===================================================== */
+
+.lot-image-container {
+    position: relative;
+    isolation: isolate;
+    background: #090909;
+}
+
+/* Main Actress Image */
+
+.lot-image-container #lotImage {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 210 / 260;
+    object-fit: cover;
+    position: relative;
+    z-index: 0;
+    transform: scale(1);
+}
+
+/* Permanent subtle image vignette */
+
+.lot-image-vignette {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.18),
+        transparent 35%,
+        rgba(0,0,0,0.55)
+    );
+}
+
+/* Spotlight */
+
+.lot-image-container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+
+    background: radial-gradient(
+        ellipse at 50% 5%,
+        rgba(255, 211, 145, 0.38),
+        transparent 60%
+    );
+
+    opacity: 0.12;
+}
+
+.lot-spotlight {
+    position: absolute;
+    inset: -30% 0;
+    z-index: 2;
+    pointer-events: none;
+
+    background: linear-gradient(
+        180deg,
+        rgba(255, 231, 190, 0.45),
+        rgba(255, 194, 110, 0.12) 45%,
+        transparent 75%
+    );
+
+    clip-path: polygon(
+        38% 0,
+        62% 0,
+        100% 100%,
+        0 100%
+    );
+
+    opacity: 0;
+}
+
+/* Top information */
+
+.lot-reveal-topline {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    z-index: 3;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+
+    pointer-events: none;
+}
+
+.lot-reveal-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+
+    background: rgba(15, 15, 15, 0.78);
+    border: 1px solid rgba(255, 196, 120, 0.5);
+    color: #ffc878;
+
+    padding: 6px 9px;
+    border-radius: 5px;
+    visibility: hidden;
+}
+
+.lot-star-rating {
+    display: flex;
+    gap: 2px;
+
+    padding: 5px 8px;
+    background: rgba(15, 15, 15, 0.78);
+    border-radius: 5px;
+}
+
+.lot-star-rating span {
+    font-size: 14px;
+    color: rgba(255,255,255,0.3);
+}
+
+.lot-star-rating span.active {
+    color: #ffc44f;
+    text-shadow: 0 0 8px rgba(255, 190, 60, 0.65);
+}
+
+/* =====================================================
+   REVEAL ANIMATIONS
+===================================================== */
+
+.lot-image-container.is-revealing #lotImage {
+    animation: actressImageReveal 0.95s
+        cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.lot-image-container.is-revealing::before {
+    animation: spotlightGlow 1.05s ease-out both;
+}
+
+.lot-image-container.is-revealing .lot-spotlight {
+    animation: spotlightSweep 1.05s ease-out both;
+}
+
+.lot-image-container.is-revealing .lot-reveal-topline {
+    animation: revealBadge 0.55s 0.32s ease-out both;
+}
+
+/* Name entrance */
+
+.lot-title-reveal {
+    animation: lotTitleReveal 0.55s ease-out both;
+}
+
+/* Base price / bidding details entrance */
+
+.lot-details-reveal {
+    animation: lotDetailsReveal 0.55s 0.18s ease-out both;
+}
+
+/* Animation definitions */
+
+@keyframes actressImageReveal {
+    0% {
+        opacity: 0.2;
+        transform: scale(1.12);
+        filter: brightness(0.4) blur(3px);
+    }
+
+    60% {
+        opacity: 1;
+        transform: scale(1.015);
+        filter: brightness(1.15) blur(0);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+        filter: brightness(1);
+    }
+}
+
+@keyframes spotlightGlow {
+    0% {
+        opacity: 0;
+    }
+
+    30% {
+        opacity: 0.8;
+    }
+
+    100% {
+        opacity: 0.12;
+    }
+}
+
+@keyframes spotlightSweep {
+    0% {
+        opacity: 0;
+        transform: translateY(-15%) scale(0.8);
+    }
+
+    30% {
+        opacity: 0.85;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(10%) scale(1.1);
+    }
+}
+
+@keyframes revealBadge {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes lotTitleReveal {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+        filter: blur(3px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes lotDetailsReveal {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* A smaller transition when new media unlocks */
+
+.lot-image-container #lotImage.media-unlock {
+    animation: mediaUnlock 0.45s ease-out both;
+}
+
+@keyframes mediaUnlock {
+    from {
+        opacity: 0.6;
+        transform: scale(1.035);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .lot-image-container *,
+    .lot-image-container::before,
+    .lot-title-reveal,
+    .lot-details-reveal {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
 .lot-panel img {
     width: 100%;
     height: auto;
@@ -384,8 +668,8 @@ AUCTION LAYOUT
 #setting-options {
     position: absolute;
     z-index: 5;
-    top: 40px;
-    right: 18px;
+    top: 10px;
+    right: 12px;
 }
 
 .hidden {
@@ -408,7 +692,8 @@ AUCTION LAYOUT
 .options-list-items {
     position: relative;
     margin-top: 0;
-    padding: 12px 16px;
+    padding: 12px 20px;
+    padding-left: 8px;
     cursor: pointer;
 }
 
@@ -447,6 +732,10 @@ AUCTION LAYOUT
     box-shadow: 0 0 15px rgba(239, 108, 0, 0.4);
 }
 
+.player-card.dull{
+    opacity: 0.5;
+}
+
 .player-card strong {
     display: block;
     font-size: 18px;
@@ -476,7 +765,7 @@ AUCTION LAYOUT
 
 .bid-controls input {
     max-width: 750px;
-    width: 72%;
+    width: 60%;
     padding: 12px 16px;
     border: 1px solid #444;
     border-radius: 8px;
@@ -486,10 +775,18 @@ AUCTION LAYOUT
 
 .bid-controls button {
     margin: 0;
-    padding: 4px 10px;
-    width: 25%;
+    min-width: 18%;
+    padding: 0px 14px;
     font-size: 14px;
-    min-width: 0px;
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+}
+#foldBidBtn{
+    background: #555;
 }
 
 .bid-info {
@@ -531,7 +828,7 @@ AUCTION LAYOUT
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
     font-size: 13px;
-    min-width: 180px;
+    min-width: max-content;
     z-index: 100;
 }
 
@@ -539,6 +836,7 @@ AUCTION LAYOUT
     margin-bottom: 4px;
     display: flex;
     justify-content: space-between;
+    gap: 20px;
 }
 
 .popup-item strong {
@@ -1049,6 +1347,899 @@ button[type="submit"]:hover {
     flex-direction: column;
 }
 
+.tooltip,.tooltip2{
+    position: absolute;
+    transform: translateX(125%) translateY(52px);
+    padding: 10px 12px;
+    border: 1px solid white;
+    background: #222;
+    color: white;
+    border-radius: 8px;
+    font-size: 13px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all .2s ease;
+    z-index: 1000;
+}
+
+
+.tooltip.show,.tooltip2.show{
+    opacity:1;
+    visibility:visible;
+}
+
+#actn-svg:focus ~ .tooltip,
+#actn-svg:hover ~ .tooltip {
+    opacity: 1;
+    visibility: visible;
+}
+
+#folded-player:focus ~ .tooltip2,
+#folded-player:hover ~ .tooltip2 {
+    opacity: 1;
+    visibility: visible;
+    z-index: 100000;
+}
+
+input[type="number"]{
+    margin-top: 0px;
+}
+
+
+/* ============================================================
+   AUCTION NIGHT — COMPLETE RESULTS BOARD
+============================================================ */
+
+#result-screen.results-screen {
+    width: 100%;
+    max-width: 1100px;
+    margin: 24px auto;
+    padding: 32px;
+    border-radius: 22px;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(239, 108, 0, 0.13),
+            transparent 40%
+        ),
+        linear-gradient(145deg, #171313, #0e0d0d);
+
+    border: 1px solid rgba(255, 190, 100, 0.18);
+
+    box-shadow:
+        0 20px 70px rgba(0, 0, 0, 0.55),
+        inset 0 1px rgba(255,255,255,0.04);
+
+    color: #f5eee5;
+}
+
+/* ------------------------------------------------------------
+   HEADER
+------------------------------------------------------------ */
+
+.results-heading {
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.results-heading > span {
+    color: #d6a75d;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.results-heading h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 4vw, 64px);
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin: 8px 0 0;
+    color: #f9e4bd;
+    text-shadow: 0 5px 25px rgba(214,167,93,0.2);
+}
+
+.results-heading p {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    color: #a9a09a;
+    margin-top: 5px;
+}
+
+.results-heading-line {
+    width: 100px;
+    height: 2px;
+    margin: 20px auto 0;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #d6a75d,
+        transparent
+    );
+}
+
+/* ------------------------------------------------------------
+   CHAMPION
+------------------------------------------------------------ */
+
+.champion-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    padding: 12px 16px;
+
+    display: block;
+    text-align: center;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(255, 194, 105, 0.2),
+            transparent 65%
+        ),
+        linear-gradient(135deg, #30251c, #17110e 70%);
+
+    border: 1px solid rgba(230, 183, 107, 0.55);
+
+    box-shadow:
+        0 12px 40px rgba(0,0,0,0.4),
+        inset 0 0 35px rgba(255,190,100,0.035);
+}
+
+.champion-glow {
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    left: 50%;
+    top: -160px;
+    transform: translateX(-50%);
+
+    background: #ffb84b;
+    filter: blur(100px);
+    opacity: 0.15;
+    pointer-events: none;
+}
+
+.champion-content {
+    position: relative;
+    z-index: 1;
+}
+
+.champion-crown {
+    font-size: 48px;
+    color: #ffd27d;
+    line-height: 1.3;
+
+    text-shadow:
+        0 0 20px rgba(255,195,89,0.45);
+}
+
+.champion-label {
+    display: block;
+    color: #e6bd78;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    margin-top: 0px;
+}
+
+.champion-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 44px);
+    color: #fff0d6;
+    border: none;
+    margin: 0px;
+    padding: 0;
+}
+
+.champion-username {
+    color: #ac9990;
+    font-size: 13px;
+}
+
+.champion-score {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0px;
+}
+
+.champion-score strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 54px;
+    line-height: 1.1;
+    color: #ffd27d;
+
+    text-shadow: 0 0 25px rgba(255,190,100,0.2);
+}
+
+.champion-score span {
+    color: #b8a99a;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.champion-stats {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin-top: 25px;
+}
+
+.champion-stats > div {
+    padding: 0 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border-right: 1px solid rgba(255,255,255,0.12);
+}
+
+.champion-stats > div:last-child {
+    border-right: none;
+}
+
+.champion-stats strong {
+    color: #f7dfb5;
+    font-size: 19px;
+}
+
+.champion-stats span {
+    color: #a99b8c;
+    font-size: 11px;
+}
+
+/* ------------------------------------------------------------
+   SECOND AND THIRD PLACE
+------------------------------------------------------------ */
+
+.runner-up-section {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 18px;
+}
+
+.runner-card {
+    padding: 22px;
+    text-align: center;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #282321, #1c1918);
+    border: 1px solid #39312d;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.runner-card:hover {
+    transform: translateY(-4px);
+    border-color: #9a7950;
+}
+
+.runner-2 {
+    border-top: 3px solid #b8bdc5;
+}
+
+.runner-3 {
+    border-top: 3px solid #a97850;
+}
+
+.runner-rank {
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #c7ad84;
+}
+
+.runner-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    margin: 12px 0 4px;
+    color: #f0e4d6;
+}
+
+.runner-score {
+    color: #e9ba76;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.runner-stats {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 15px;
+    font-size: 12px;
+    color: #a99c91;
+}
+
+/* ------------------------------------------------------------
+   AUCTION STATISTICS
+------------------------------------------------------------ */
+
+.auction-statistics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 12px 0 12px;
+}
+
+.auction-stat-card {
+    padding: 8px 10px;
+    text-align: center;
+    border-radius: 12px;
+    background: #211d1b;
+    border: 1px solid #39302a;
+}
+
+.auction-stat-card span {
+    display: block;
+    color: #a99a8d;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.auction-stat-card strong {
+    display: block;
+    color: #edc27e;
+    font-size: clamp(19px, 3vw, 27px);
+    margin-top: 8px;
+    overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------
+   LEADERBOARD HEADING
+------------------------------------------------------------ */
+
+.results-leaderboard {
+    margin-top: 12px;
+}
+
+.results-section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.results-section-heading > div > span {
+    color: #c69a5b;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.results-section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    color: #f3dfc3;
+    font-size: 32px;
+    border: none;
+    margin: 2px 0 0;
+    padding: 0;
+}
+
+.results-player-count {
+    color: #a99b8e;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* ------------------------------------------------------------
+   PLAYER CARDS
+------------------------------------------------------------ */
+
+.results-player-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.results-player-card {
+    background: linear-gradient(135deg, #25201e, #1b1817);
+    border: 1px solid #37302b;
+    border-radius: 13px;
+    overflow: hidden;
+    transition: border-color 0.25s ease;
+}
+
+.results-player-card:hover {
+    border-color: #8d6943;
+}
+
+.results-player-card.rank-1 {
+    border-color: rgba(218,171,94,0.55);
+}
+
+.results-player-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 17px 20px;
+}
+
+.results-rank-number {
+    flex: 0 0 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+
+    color: #d6ae72;
+    background: #383027;
+    font-weight: 900;
+    font-size: 19px;
+}
+
+.rank-1 .results-rank-number {
+    background: #544128;
+    color: #ffdb93;
+}
+
+.results-player-identity {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.results-player-identity strong {
+    color: #f0e3d3;
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+.results-player-identity span {
+    color: #94877e;
+    font-size: 12px;
+}
+
+.results-score {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.results-score strong {
+    font-size: 25px;
+    line-height: 1.1;
+    color: #e9bd7a;
+}
+
+.results-score span {
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    color: #998979;
+}
+
+/* Score progress */
+
+.results-score-track {
+    height: 3px;
+    background: #352e29;
+    margin: 0 20px;
+}
+
+.results-score-track span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, #a36b32, #f2c477);
+    box-shadow: 0 0 8px rgba(229,178,102,0.3);
+}
+
+/* Player stats */
+
+.results-player-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 15px 20px;
+    gap: 10px;
+}
+
+.results-player-stats > div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.results-player-stats strong {
+    color: #e9d6bb;
+    font-size: 16px;
+}
+
+.results-player-stats span {
+    color: #958980;
+    font-size: 11px;
+}
+
+/* ------------------------------------------------------------
+   EXPANDABLE COLLECTIONS
+------------------------------------------------------------ */
+
+.portfolio-details {
+    border-top: 1px solid #39302a;
+}
+
+.portfolio-details summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 20px;
+
+    color: #d9ad70;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+
+    transition: background 0.2s ease;
+}
+
+.portfolio-details summary::-webkit-details-marker {
+    display: none;
+}
+
+.portfolio-details summary::after {
+    content: "+";
+    font-size: 18px;
+    margin-left: auto;
+    color: #dcb477;
+}
+
+.portfolio-details[open] summary::after {
+    content: "−";
+}
+
+.portfolio-details summary:hover {
+    background: rgba(255,190,100,0.06);
+}
+
+.portfolio-details summary span:last-of-type {
+    color: #8d8177;
+    font-size: 10px;
+}
+
+.result-collection-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+    gap: 13px;
+    padding: 18px;
+    background: rgba(0,0,0,0.16);
+}
+
+.result-actress-card {
+    overflow: hidden;
+    border-radius: 10px;
+    background: #2b2521;
+    border: 1px solid #40352d;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.result-actress-card:hover {
+    transform: translateY(-4px);
+    border-color: #bd935c;
+}
+
+.result-actress-image {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    background: #171414;
+    overflow: hidden;
+}
+
+.result-actress-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.result-no-image {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    color: #c79c61;
+    font-size: 28px;
+}
+
+.result-actress-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px;
+}
+
+.result-actress-info strong {
+    color: #f0dfca;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.result-actress-info span {
+    color: #a99b8e;
+    font-size: 11px;
+}
+
+.result-actress-info .purchase-price {
+    color: #e7b875;
+    font-weight: 800;
+}
+
+.empty-collection {
+    color: #a99b8e;
+    font-size: 13px;
+    padding: 15px;
+    font-style: italic;
+}
+
+/* ------------------------------------------------------------
+   FOOTER AND ACTIONS
+------------------------------------------------------------ */
+
+.results-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 35px;
+    padding-top: 22px;
+    border-top: 1px solid #39302a;
+}
+
+.results-actions > div {
+    color: #897c71;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.results-actions button {
+    min-width: 110px;
+    margin: 0;
+    padding: 10px 17px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.results-delete-btn {
+    background: linear-gradient(135deg, #883d30, #a84e35);
+}
+
+.results-exit-btn {
+    background: linear-gradient(135deg, #4a4036, #655341);
+}
+
+
+/* Auction sold / unsold stamp */
+
+.lot-outcome {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: rgba(0, 0, 0, 0.28);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.lot-outcome.show {
+    visibility: visible;
+    animation: outcomeStamp 1.7s ease both;
+}
+
+.outcome-hammer {
+    font-size: clamp(48px, 6vw, 82px);
+    transform: rotate(-65deg) scale(2);
+    filter: drop-shadow(0 8px 8px #000);
+}
+
+.outcome-label {
+    padding: 4px 12px;
+    border: 4px solid currentColor;
+    border-radius: 5px;
+    font-size: clamp(14px, 4vw, 22px);
+    font-weight: 800;
+    letter-spacing: 2px;
+    transform: rotate(-8deg);
+    text-shadow: 0 3px 8px #000;
+    background: rgba(0, 0, 0, 0.75);
+    text-align: center;
+}
+
+.lot-outcome.sold {
+    color: #65e68b;
+}
+
+.lot-outcome.unsold {
+    color: #ff6262;
+}
+
+.lot-outcome.show .outcome-hammer {
+    animation: hammerStrike 0.55s 0.12s cubic-bezier(.2,.8,.3,1) both;
+}
+
+.lot-outcome.show .outcome-label {
+    animation: stampAppear 0.35s 0.48s ease-out both;
+}
+
+@keyframes hammerStrike {
+    0% {
+        transform: rotate(-65deg) scale(2);
+    }
+    65% {
+        transform: rotate(18deg) scale(0.85);
+    }
+    82% {
+        transform: rotate(-8deg) scale(1.08);
+    }
+    100% {
+        transform: rotate(0) scale(1);
+    }
+}
+
+@keyframes stampAppear {
+    from {
+        opacity: 0;
+        transform: rotate(-8deg) scale(2.2);
+    }
+    to {
+        opacity: 1;
+        transform: rotate(-8deg) scale(1);
+    }
+}
+
+@keyframes outcomeStamp {
+    0%, 100% {
+        opacity: 0;
+    }
+    12%, 82% {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lot-outcome,
+    .lot-outcome * {
+        animation: none !important;
+    }
+
+    .lot-outcome.show {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+
+
+/* ------------------------------------------------------------
+   RESPONSIVE
+------------------------------------------------------------ */
+
+@media (max-width: 700px) {
+
+    #result-screen.results-screen {
+        padding: 20px 13px;
+        margin: 10px auto;
+    }
+
+    .champion-card {
+        padding: 30px 12px;
+    }
+
+    .champion-stats > div {
+        padding: 0 12px;
+    }
+
+    .champion-stats strong {
+        font-size: 15px;
+    }
+
+    .champion-stats span {
+        font-size: 10px;
+    }
+
+    .auction-statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+        margin: 22px 0 32px;
+    }
+
+    .runner-up-section {
+        gap: 9px;
+    }
+
+    .runner-card {
+        padding: 16px 8px;
+    }
+
+    .runner-card h3 {
+        font-size: 17px;
+    }
+
+    .runner-stats {
+        gap: 6px;
+        font-size: 10px;
+    }
+
+    .results-player-header {
+        padding: 14px 12px;
+        gap: 10px;
+    }
+
+    .results-player-identity strong {
+        font-size: 14px;
+    }
+
+    .results-player-stats {
+        padding: 12px;
+    }
+
+    .results-player-stats strong {
+        font-size: 14px;
+    }
+
+    .results-player-stats span {
+        font-size: 10px;
+    }
+
+    .result-collection-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .results-actions {
+        justify-content: center;
+    }
+
+    .results-actions > div {
+        width: 100%;
+        text-align: center;
+        margin-bottom: 8px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .champion-stats > div {
+        padding: 0 7px;
+    }
+
+    .champion-stats strong {
+        font-size: 13px;
+    }
+
+    .runner-up-section {
+        grid-template-columns: 1fr;
+    }
+
+    .results-heading h1 {
+        font-size: 36px;
+    }
+
+    .results-player-count {
+        display: none;
+    }
+
+}
+
 
 
 
@@ -1088,7 +2279,7 @@ RESPONSIVE
     }
 
     .bid-controls input {
-        width: 66%;
+        width: 56%;
     }
 
     .lot-image-container {
@@ -1108,6 +2299,14 @@ RESPONSIVE
     .player-card strong {
         font-size: 12px;
         margin: 0px;
+    }
+
+    .player-card img {
+        width: 32px;
+    }
+
+    .tooltip{
+        transform: translateX(110%) translateY(52px);
     }
 
     .player-card p {
